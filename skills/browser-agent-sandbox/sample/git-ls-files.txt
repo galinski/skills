@@ -1,0 +1,6 @@
+.gitignore
+.mcp.json
+playwright.config.ts
+tests/auth.json
+tests/export.spec.ts
+tests/login.setup.ts

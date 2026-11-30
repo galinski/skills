@@ -1,0 +1,7 @@
+bank_sftp:
+  host: sftp.bank.example
+  user: kancelaria
+  password: changeme
+crm:
+  base_url: https://crm.example/api/v2
+  api_key_env: CRM_API_KEY

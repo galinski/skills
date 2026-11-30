@@ -1,0 +1,14 @@
+PROTOKÓŁ ODBIORU KOŃCOWEGO Z ZASTRZEŻENIAMI
+do Umowy nr 7/2026
+
+Warszawa, 3 lipca 2026 r.
+
+Zamawiający: Beta Logistyka S.A.
+Wykonawca: Alfa Serwis sp. z o.o.
+
+1. Strony stwierdzają, że na dzień 30 czerwca 2026 r. moduł raportowy nie był uruchomiony na środowisku produkcyjnym.
+2. Pozostałe moduły Systemu działają zgodnie z dokumentacją.
+3. Zamawiający dokonuje odbioru z zastrzeżeniami wskazanymi w pkt 1.
+4. Wykonawca uruchomi moduł raportowy do dnia 10 lipca 2026 r.
+
+Podpisy Stron: (podpisy nieczytelne)

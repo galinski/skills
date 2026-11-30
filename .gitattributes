@@ -1,0 +1,2 @@
+# Normalise line endings so skills read the same on every system.
+* text=auto eol=lf

@@ -1,0 +1,7 @@
+# Per-run transcripts and copied outputs from bench/run.py. Large and noisy;
+# commit them only if you want to publish the raw evidence for a run.
+bench/results/runs/
+# Skill outputs if you run a skill inside this repo.
+*-out/
+__pycache__/
+.DS_Store

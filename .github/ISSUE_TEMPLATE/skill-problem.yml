@@ -1,0 +1,38 @@
+name: Skill problem · Problem ze skillem
+description: A skill gave a wrong result, ignored its limits or did not load. · Skill dał błędny wynik, nie trzymał się swoich granic albo się nie wczytał.
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and version · Skill i wersja
+      description: The last line of the report, or metadata.version in SKILL.md. · Ostatni wiersz raportu albo pole metadata.version w pliku SKILL.md.
+      placeholder: deadline-extractor v1.1.0
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version · Agent i wersja
+      placeholder: Claude Code 2.x, Codex CLI, Cursor, GitHub Copilot, Gemini CLI…
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What you asked · O co poproszono
+      description: The request, as typed. Leave out private data. · Treść prośby w takiej postaci, w jakiej ją wpisano, bez prywatnych danych.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what you expected · Co się stało i jaki wynik był oczekiwany
+    validations:
+      required: true
+  - type: checkboxes
+    id: sample
+    attributes:
+      label: Sample · Przykład
+      options:
+        - label: It also happens on the bundled sample/ folder. · Problem występuje także na dołączonym przykładzie z folderu sample/.

@@ -1,0 +1,3 @@
+# m h dom mon dow  command
+*/15 * * * *  php /srv/app/php/crm_sync.php >> /var/log/crm_sync.log 2>&1
+0 6 * * *     cd /srv/app && bin/rails runner "BankStatementImport.new.perform"

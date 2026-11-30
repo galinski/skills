@@ -1,0 +1,19 @@
+Jak robię raport tygodniowy sprzedaży
+Notatka: Ola Kamińska, asystentka działu sprzedaży, marzec 2026
+
+Co poniedziałek, do 10:00, za poprzedni tydzień (pon–niedz):
+
+1. Eksport z ERP: Sprzedaż → Zamówienia → Eksport CSV, filtr „poprzedni tydzień”, status „zatwierdzone”.
+   Biorę kolumny: handlowiec, liczba zamówień, wartość netto.
+2. Eksport zwrotów z CRM: Reklamacje → Raport zwrotów → Excel, ten sam tydzień.
+3. Eksport listy aktywnych handlowców z systemu kadrowego (HR), z przypisaniem do regionu.
+4. Wklejam wszystko do szablonu raport-tygodniowy.xlsx, zakładka Dane.
+5. Region i zwroty dopasowuję WYSZUKAJ.PIONOWO po nazwisku handlowca.
+6. Kolumnę „Wartość netto poprzedni tydzień” przepisuję ręcznie z zeszłotygodniowego pliku.
+7. Cele wpisuję ręcznie z maila dyrektora sprzedaży (cele kwartalne na Q1, mail z 2 stycznia).
+8. Dzwonię do kierowników regionów (Północ, Południe, Zachód) po komentarze i wpisuję je w kolumnę Komentarz.
+9. Tomek (kontroling) sprawdza wiersz RAZEM z ERP i poprawia go ręcznie, jeśli się nie zgadza.
+10. Zapisuję jako CSV i PDF, Tomek wysyła raport do zarządu.
+
+Wartość po zwrotach i Realizacja celu liczą się formułami w szablonie.
+Całość zajmuje mi ok. 3 godziny, Tomkowi ok. 1 godzinę.

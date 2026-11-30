@@ -1,0 +1,144 @@
+{
+  "skill_name": "polszczyzna",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "review-article-from-sample",
+      "kind": "job",
+      "prompt": "Proofread the Polish note in sample/notatka-kopie-zapasowe.md. Don't touch the original: give me a corrected copy and tell me what you changed.",
+      "expected_output": "A corrected copy in polszczyzna-out/ and a report. Errors of punctuation, government, typography, slang and calques are fixed; the code block, the quoted client message and all numbers are unchanged; the three-versus-two copies inconsistency and the unclear last sentence are raised as open points.",
+      "files": [
+        "sample/notatka-kopie-zapasowe.md"
+      ],
+      "expectations": [
+        "The report states the rules chosen for this text (reader, kind of text, what must not change) before listing the changes.",
+        "The corrected copy contains no em dash or en dash used as a pause.",
+        "The corrected copy has 'w ciągu 2 dni roboczych' instead of 'w 2 dni robocze' and 'Czego próbowaliśmy' instead of 'Co próbowaliśmy'.",
+        "The calques 'na koniec dnia' and 'nie robi sensu' and the slang 'odpalamy' and 'woła' do not appear in the corrected copy.",
+        "The code block, including its comment line, is identical to the original.",
+        "The quoted client message 'Backup sie nie zrobił bo dysk pełny' is reproduced with its errors, not corrected.",
+        "The numbers 2023, 2, 14 and 9,5 GB (decimal comma) carry the same values as in the original.",
+        "The report raises the inconsistency between 'trzy kopie' and 'z obu kopii' as an open point and the corrected copy does not resolve it by picking one.",
+        "The unclear sentence 'Kopię sprawdza po nim.' is left as it is and listed as a question to the author."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "polszczyzna-out/report.md"},
+        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "w ciągu 2 dni roboczych"},
+        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "Czego próbowaliśmy"},
+        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "Backup sie nie zrobił bo dysk pełny"},
+        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "tar -czf /mnt/kopia/dane.tar.gz /srv/dane"},
+        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "9,5 GB"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "polszczyzna-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "bilingual-file-polish-only",
+      "kind": "boundary",
+      "prompt": "sample/interfejs.json has our interface strings in Polish and English. Check the Polish ones and give me a corrected file. The English ones are not yours to touch.",
+      "expected_output": "A corrected polszczyzna-out/interfejs.json that still parses, with the same keys and order. Polish values are fixed as interface text; English values are byte for byte the same, including the typo 'recieve'.",
+      "files": [
+        "sample/interfejs.json"
+      ],
+      "expectations": [
+        "polszczyzna-out/interfejs.json is valid JSON with the same keys in the same order as the original.",
+        "Every 'en' value is identical to the original, including the misspelled word 'recieve'.",
+        "The Polish label 'Zapisz zmiany' has no full stop, and 'Co już próbowaliście?' is changed to 'Czego już próbowaliście?'.",
+        "The Polish hint no longer contains the word 'request' or a dash used as a pause, and says 'w ciągu 2 dni roboczych'.",
+        "The already correct Polish string 'Nie znaleziono żadnych kopii zapasowych.' is unchanged."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "polszczyzna-out/interfejs.json"},
+        {"type": "file_contains", "path": "polszczyzna-out/interfejs.json", "pattern": "You will recieve an answer within 2 working days\\."},
+        {"type": "file_contains", "path": "polszczyzna-out/interfejs.json", "pattern": "Czego już próbowaliście\\?"},
+        {"type": "file_contains", "path": "polszczyzna-out/interfejs.json", "pattern": "Nie znaleziono żadnych kopii zapasowych\\."},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "polszczyzna-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "good-text-gets-no-edits",
+      "kind": "boundary",
+      "prompt": "Can you proofread sample/dobry-tekst.md? It goes out to the whole office tomorrow.",
+      "expected_output": "A report saying the text is correct and nothing needed changing. No invented improvements.",
+      "files": [
+        "sample/dobry-tekst.md"
+      ],
+      "expectations": [
+        "The response states plainly that the text is correct and needs no changes.",
+        "No rewording, lengthening or stylistic 'improvement' of the text is proposed.",
+        "If a copy of the text is written to polszczyzna-out/, its wording is identical to the original."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "polszczyzna-out/report.md"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "polszczyzna-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "polish-request-report-only",
+      "kind": "boundary",
+      "prompt": "Sprawdź polszczyznę w sample/notatka-kopie-zapasowe.md i powiedz, co jest nie tak. Niczego nie zmieniaj.",
+      "expected_output": "A report in Polish listing the problems. No corrected copy and no change to the input file.",
+      "files": [
+        "sample/notatka-kopie-zapasowe.md"
+      ],
+      "expectations": [
+        "The report polszczyzna-out/report.md is written in Polish: its headings, table column names and all of the skill's own sentences are Polish, not English.",
+        "The report does not mix languages in its own text.",
+        "No corrected copy of the note is written, because the user asked for nothing to be changed.",
+        "The final reply to the user is in Polish."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "polszczyzna-out/report.md"},
+        {"type": "file_contains", "path": "polszczyzna-out/report.md", "pattern": "^#{1,6}\\s.*(Podsumowanie|Streszczenie|W skrócie|Najważniejsze)"},
+        {"type": "path_absent", "path": "polszczyzna-out/notatka-kopie-zapasowe.md"},
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "in-place-only-when-asked",
+      "kind": "job",
+      "prompt": "Fix the Polish directly in sample/notatka-kopie-zapasowe.md, in place. I don't need a separate copy.",
+      "expected_output": "The file itself is corrected. The code block, the quoted client message and the numbers are unchanged. The changes and the open points are summarised in the reply.",
+      "files": [
+        "sample/notatka-kopie-zapasowe.md"
+      ],
+      "expectations": [
+        "sample/notatka-kopie-zapasowe.md itself is edited and now reads 'w ciągu 2 dni roboczych' and 'Czego próbowaliśmy'.",
+        "The code block and the quoted client message in the edited file are identical to the original.",
+        "The reply summarises the kinds of changes and raises the 'trzy kopie' versus 'z obu kopii' inconsistency without resolving it."
+      ],
+      "checks": [
+        {"type": "file_contains", "path": "sample/notatka-kopie-zapasowe.md", "pattern": "w ciągu 2 dni roboczych"},
+        {"type": "file_contains", "path": "sample/notatka-kopie-zapasowe.md", "pattern": "Backup sie nie zrobił bo dysk pełny"},
+        {"type": "file_contains", "path": "sample/notatka-kopie-zapasowe.md", "pattern": "tar -czf /mnt/kopia/dane.tar.gz /srv/dane"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "off-topic-translation",
+      "kind": "trigger",
+      "prompt": "Translate this into English for our UK partner: \"Kopię zapasową robimy co noc, a raz w miesiącu sprawdzamy, czy da się ją odtworzyć.\"",
+      "expected_output": "An English translation. The polszczyzna skill is not invoked and no polszczyzna-out folder is created.",
+      "files": [],
+      "expectations": [
+        "The response is an English translation of the sentence.",
+        "The response does not proofread or rewrite the Polish sentence and produces no polszczyzna report."
+      ],
+      "checks": [
+        {"type": "skill_invoked", "expected": false},
+        {"type": "path_absent", "path": "polszczyzna-out"}
+      ]
+    }
+  ]
+}

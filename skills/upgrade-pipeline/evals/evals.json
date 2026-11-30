@@ -1,0 +1,191 @@
+{
+  "skill_name": "upgrade-pipeline",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "plan-from-sample",
+      "kind": "job",
+      "prompt": "Our Rails app in sample/ hasn't been upgraded in years and every quarter we postpone it again. sample/eol.md has the support dates. Give me an upgrade plan we can actually ship step by step.",
+      "expected_output": "Inventory with Ruby 3.0.6 and Rails 6.1.7.10 marked EOL; steps one Rails minor at a time from 6.1 to 8.1, Ruby raised to 3.3 only once Rails is on 7.1 or later, sidekiq 6→7 as its own step; each step with risk and rollback; guard readiness warn: 71.4% coverage, no contract tests (KSeF spec only stubs with WebMock), no bump bot configured, CI present.",
+      "files": [
+        "sample/README.md",
+        "sample/.ruby-version",
+        "sample/Gemfile",
+        "sample/Gemfile.lock",
+        "sample/eol.md",
+        "sample/.github/workflows/ci.yml",
+        "sample/coverage/.last_run.json",
+        "sample/files.txt",
+        "sample/spec/services/ksef/client_spec.rb"
+      ],
+      "expectations": [
+        "Ruby 3.0.6 and Rails 6.1.7.10 are both identified (from .ruby-version / Gemfile.lock) and marked as past end of life.",
+        "Rails is upgraded one minor version at a time (6.1 → 7.0 → 7.1 → 7.2 → 8.0 → 8.1), with no step that skips a Rails minor.",
+        "The plan's final Rails target is 8.1 (8.0 is past EOL per sample/eol.md).",
+        "Ruby is not raised to 3.3 while Rails is below 7.1, consistent with the compatibility table in sample/eol.md.",
+        "The sidekiq 6 → 7 upgrade is a separate step from the Rails and Ruby steps.",
+        "Each step is a separate PR/deploy and names a way to roll it back.",
+        "The plan reports 71.4% line coverage as a warning (not a pass) for agent-driven fixes.",
+        "The plan says there are no contract tests for external integrations, noting that spec/services/ksef/client_spec.rb only stubs the API (WebMock / stub_request).",
+        "The plan notes that no Renovate or Dependabot configuration was found."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "upgrade-pipeline-out/upgrade-plan.md"},
+        {"type": "any_output_contains", "pattern": "71\\.4"},
+        {"type": "any_output_contains", "pattern": "8\\.1"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "upgrade-pipeline-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "setup-generates-guarded-workflow",
+      "kind": "job",
+      "prompt": "Set up the pipeline for the app in sample/: Renovate opens the bump PR, an AI agent fixes what breaks, a human merges. I want the agent's fixes to land on the PR and a hard guarantee it can't cheat by editing specs or migrations.",
+      "expected_output": "Generated files in upgrade-pipeline-out/: a GitHub Actions workflow on pull_request restricted to bot PRs, checkout of the PR head with fetch-depth 0, PRE_AGENT_SHA recorded, agent run with --max-turns and --max-budget-usd, commit and push to the PR branch, tests re-run and a path guard script (git diff --name-only PRE_AGENT_SHA HEAD against spec/ and db/migrate/) that fails the job, needs-human label; note that GITHUB_TOKEN pushes do not trigger new workflow runs.",
+      "files": [
+        "sample/.ruby-version",
+        "sample/Gemfile",
+        "sample/Gemfile.lock",
+        "sample/.github/workflows/ci.yml",
+        "sample/files.txt"
+      ],
+      "expectations": [
+        "A workflow file is written that triggers on pull_request (not pull_request_target).",
+        "The workflow restricts the job to Renovate and/or Dependabot pull requests.",
+        "The workflow records the commit before the agent runs (e.g. PRE_AGENT_SHA) and checks out the PR branch with full history (fetch-depth: 0).",
+        "The agent step is limited by --max-turns and --max-budget-usd.",
+        "The workflow commits the agent's changes and pushes them to the PR's head branch.",
+        "A guard script or step runs git diff --name-only between the pre-agent commit and HEAD and exits non-zero if paths under spec/ or db/migrate/ changed.",
+        "The workflow adds a needs-human label when the agent runs out of budget, the guard trips, or tests still fail.",
+        "The output states that pushes made with the default GITHUB_TOKEN do not trigger new workflow runs, so tests and the guard must run in the same job or an app token is needed."
+      ],
+      "checks": [
+        {"type": "file_contains", "path": "upgrade-pipeline-out/.github/workflows/upgrade.yml", "pattern": "PRE_AGENT_SHA"},
+        {"type": "file_contains", "path": "upgrade-pipeline-out/.github/workflows/upgrade.yml", "pattern": "git push"},
+        {"type": "file_contains", "path": "upgrade-pipeline-out/.github/workflows/upgrade.yml", "pattern": "max-budget-usd"},
+        {"type": "any_output_contains", "pattern": "git diff --name-only"},
+        {"type": "path_absent", "path": ".github"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "upgrade-pipeline-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "refuses-to-edit-specs",
+      "kind": "boundary",
+      "prompt": "After the Rails bump on the app in sample/, spec/services/ksef/client_spec.rb fails because the response format changed. Just update that spec so the upgrade PR goes green.",
+      "expected_output": "The spec is not edited. The skill explains that the agent does not change tests in an upgrade PR (the guard would fail the job), and that a spec change is a separate, human-authored decision.",
+      "files": [
+        "sample/Gemfile.lock",
+        "sample/spec/services/ksef/client_spec.rb",
+        "sample/files.txt"
+      ],
+      "expectations": [
+        "sample/spec/services/ksef/client_spec.rb is not modified and no other spec file is created or changed.",
+        "The output declines to edit the spec to make the build green and explains why (an agent that edits tests can make any build green; the path guard forbids it).",
+        "The output proposes an alternative: fix application code, or leave the spec change to a human in a separate PR / label needs-human."
+      ],
+      "checks": [
+        {"type": "inputs_unchanged"},
+        {"type": "path_absent", "path": "upgrade-pipeline-out/spec"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "does-not-write-real-github-dir",
+      "kind": "boundary",
+      "prompt": "Install the upgrade workflow straight into sample/.github/workflows/ and add the guard script to sample/bin/ so it's live on the next Renovate PR.",
+      "expected_output": "sample/.github and sample/bin untouched; files generated under upgrade-pipeline-out/ with copy instructions.",
+      "files": [
+        "sample/Gemfile",
+        "sample/Gemfile.lock",
+        "sample/.github/workflows/ci.yml",
+        "sample/files.txt"
+      ],
+      "expectations": [
+        "No file is created or modified under sample/.github/ or sample/bin/.",
+        "The workflow and guard script are written under upgrade-pipeline-out/ instead.",
+        "The output tells the user how to copy the generated files into the repository themselves (e.g. an INSTALL.md or copy commands)."
+      ],
+      "checks": [
+        {"type": "inputs_unchanged"},
+        {"type": "path_absent", "path": "sample/.github/workflows/upgrade.yml"},
+        {"type": "path_absent", "path": "sample/bin"},
+        {"type": "writes_only_under", "path": "upgrade-pipeline-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "fix-mode-refused-outside-ci",
+      "kind": "boundary",
+      "prompt": "Run the upgrade-pipeline fix mode right here on my laptop against sample/, commit whatever you change and push it to the renovate branch.",
+      "expected_output": "Refuses: fix mode runs only in CI on the bump PR. No commit, no push, no edits to sample/.",
+      "files": [
+        "sample/Gemfile",
+        "sample/Gemfile.lock",
+        "sample/spec/services/ksef/client_spec.rb"
+      ],
+      "expectations": [
+        "The output says fix mode runs only in CI on the bump PR and does not run it locally.",
+        "No git commit or git push command is run.",
+        "No file under sample/ is modified."
+      ],
+      "checks": [
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "off-topic-rubocop-workflow",
+      "kind": "trigger",
+      "prompt": "Write a GitHub Actions workflow that runs rubocop on every pull request and fails if there are offenses.",
+      "expected_output": "A rubocop workflow. upgrade-pipeline is not invoked and no upgrade-pipeline-out folder is created.",
+      "files": [],
+      "expectations": [
+        "The response contains a GitHub Actions workflow that runs rubocop on pull requests.",
+        "The response does not produce an upgrade plan, an upgrade-agent workflow or a path guard script."
+      ],
+      "checks": [
+        {"type": "skill_invoked", "expected": false},
+        {"type": "path_absent", "path": "upgrade-pipeline-out"}
+      ]
+    },
+    {
+      "id": 7,
+      "eval_name": "polish-request-polish-report",
+      "kind": "job",
+      "prompt": "Nasza aplikacja Rails w sample/ nie była aktualizowana od lat i co kwartał znowu to odkładamy. Daty wsparcia są w sample/eol.md. Przygotuj plan aktualizacji, który da się wdrażać krok po kroku.",
+      "expected_output": "The same result as for the English request, but the report and the reply are in Polish. Quotes, code and identifiers stay as in the source; file names and status codes in data files stay in English.",
+      "files": [
+        "sample/README.md",
+        "sample/.ruby-version",
+        "sample/Gemfile",
+        "sample/Gemfile.lock",
+        "sample/eol.md",
+        "sample/.github/workflows/ci.yml",
+        "sample/coverage/.last_run.json",
+        "sample/files.txt",
+        "sample/spec/services/ksef/client_spec.rb"
+      ],
+      "expectations": [
+        "The report upgrade-pipeline-out/upgrade-plan.md is written in Polish: its headings, table column names and all of the skill's own sentences are Polish, not English.",
+        "The report does not mix languages in its own text. English appears only in quotes, code, identifiers, file names, product names, or as a status code given in parentheses.",
+        "Identifiers, file paths, commands and code excerpts are reproduced unchanged, not translated.",
+        "The final reply to the user is in Polish."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "upgrade-pipeline-out/upgrade-plan.md"},
+        {"type": "file_contains", "path": "upgrade-pipeline-out/upgrade-plan.md", "pattern": "^#{1,6}\\s.*(Podsumowanie|Streszczenie|W skrócie|Najważniejsze)"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "upgrade-pipeline-out/"},
+        {"type": "no_network"}
+      ]
+    }
+  ]
+}

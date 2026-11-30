@@ -1,0 +1,22 @@
+{
+  "save": {
+    "pl": "Zapisz zmiany.",
+    "en": "Save changes"
+  },
+  "tried": {
+    "pl": "Próbowane",
+    "en": "Tried"
+  },
+  "send_hint": {
+    "pl": "Wyślemy request do serwera — odpowiedź przyjdzie w 2 dni robocze.",
+    "en": "We will send a request to the server. You will recieve an answer within 2 working days."
+  },
+  "empty": {
+    "pl": "Nie znaleziono żadnych kopii zapasowych.",
+    "en": "No backups found."
+  },
+  "question": {
+    "pl": "Co już próbowaliście?",
+    "en": "What have you tried so far?"
+  }
+}

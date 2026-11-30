@@ -1,0 +1,6 @@
+production:
+  adapter: postgresql
+  host: db.example.test
+  database: kancelaria_isp
+  username: app
+  password: changeme

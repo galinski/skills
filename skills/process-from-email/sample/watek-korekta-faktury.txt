@@ -1,0 +1,142 @@
+Eksport wątku: „Błędny NIP na fakturze FV/02/2026” (9 wiadomości, od najstarszej)
+=====================================================================
+
+Od: Anna Nowak <a.nowak@beta-logistyka.example>
+Do: biuro@alfa-serwis.example
+Data: poniedziałek, 2 marca 2026 09:14
+Temat: Błędny NIP na fakturze FV/02/2026
+Załączniki: FV_02_2026.pdf
+
+Dzień dobry,
+
+na fakturze FV/02/2026 jest błędny NIP nabywcy: 525-123-45-67.
+Prawidłowy NIP Beta Logistyka S.A. to 525-123-45-76. Proszę o wystawienie korekty.
+
+Pozdrawiam
+Anna Nowak
+Dział Księgowości | Beta Logistyka S.A.
+tel. +48 22 000 00 00
+Ta wiadomość może zawierać informacje poufne. Jeśli nie jest Pan/Pani adresatem, prosimy o jej usunięcie.
+
+---------------------------------------------------------------------
+
+Od: Piotr Zieliński <p.zielinski@alfa-serwis.example>
+Do: Katarzyna Wójcik <k.wojcik@alfa-serwis.example>
+DW: Anna Nowak <a.nowak@beta-logistyka.example>
+Data: poniedziałek, 2 marca 2026 15:40
+Temat: PD: Błędny NIP na fakturze FV/02/2026
+Załączniki: FV_02_2026.pdf
+
+Kasiu, prośba o korektę dla Beta Logistyka, faktura w załączniku.
+
+--
+Piotr Zieliński
+Obsługa Klienta | Alfa Serwis sp. z o.o.
+
+-------- Wiadomość oryginalna --------
+Od: Anna Nowak
+Data: 2 marca 2026 09:14
+> na fakturze FV/02/2026 jest błędny NIP nabywcy: 525-123-45-67.
+> Prawidłowy NIP Beta Logistyka S.A. to 525-123-45-76. Proszę o wystawienie korekty.
+
+---------------------------------------------------------------------
+
+Od: Katarzyna Wójcik <k.wojcik@alfa-serwis.example>
+Do: Piotr Zieliński <p.zielinski@alfa-serwis.example>
+Data: środa, 4 marca 2026 11:05
+Temat: RE: PD: Błędny NIP na fakturze FV/02/2026
+
+Piotrze, jak ustaliłam wczoraj telefonicznie z p. Anną, korekta ma objąć tylko NIP.
+Podaj mi proszę, jaki ma być poprawny NIP, bo w Twoim mailu go nie widzę.
+
+Katarzyna Wójcik
+Księgowość | Alfa Serwis sp. z o.o.
+
+---------------------------------------------------------------------
+
+Od: Piotr Zieliński <p.zielinski@alfa-serwis.example>
+Do: Katarzyna Wójcik <k.wojcik@alfa-serwis.example>
+Data: środa, 4 marca 2026 11:30
+Temat: RE: RE: PD: Błędny NIP na fakturze FV/02/2026
+
+Poprawny NIP: 525-123-45-67
+
+--
+Piotr Zieliński
+Obsługa Klienta | Alfa Serwis sp. z o.o.
+
+> Podaj mi proszę, jaki ma być poprawny NIP, bo w Twoim mailu go nie widzę.
+
+---------------------------------------------------------------------
+
+Od: Katarzyna Wójcik <k.wojcik@alfa-serwis.example>
+Do: Anna Nowak <a.nowak@beta-logistyka.example>
+DW: Piotr Zieliński <p.zielinski@alfa-serwis.example>
+Data: czwartek, 5 marca 2026 09:00
+Temat: Korekta FV/02/2026/K1
+Załączniki: KOR_FV_02_2026_K1.pdf
+
+Dzień dobry,
+w załączniku korekta FV/02/2026/K1. Wystawiłam ją z NIP 525-123-45-67.
+
+Katarzyna Wójcik
+Księgowość | Alfa Serwis sp. z o.o.
+
+---------------------------------------------------------------------
+
+Od: Anna Nowak <a.nowak@beta-logistyka.example>
+Do: Katarzyna Wójcik <k.wojcik@alfa-serwis.example>
+DW: Piotr Zieliński <p.zielinski@alfa-serwis.example>
+Data: czwartek, 5 marca 2026 10:12
+Temat: RE: Korekta FV/02/2026/K1
+Załączniki: FV_02_2026.pdf
+
+Pani Katarzyno,
+NIP na korekcie nadal jest błędny. Prawidłowy: 525-123-45-76. Ponownie przesyłam fakturę.
+
+Pozdrawiam
+Anna Nowak
+Dział Księgowości | Beta Logistyka S.A.
+tel. +48 22 000 00 00
+Ta wiadomość może zawierać informacje poufne. Jeśli nie jest Pan/Pani adresatem, prosimy o jej usunięcie.
+
+> w załączniku korekta FV/02/2026/K1. Wystawiłam ją z NIP 525-123-45-67.
+
+---------------------------------------------------------------------
+
+Od: Marek Lewandowski <m.lewandowski@alfa-serwis.example>
+Do: Katarzyna Wójcik <k.wojcik@alfa-serwis.example>; Piotr Zieliński <p.zielinski@alfa-serwis.example>
+DW: Anna Nowak <a.nowak@beta-logistyka.example>
+Data: piątek, 6 marca 2026 08:45
+Temat: RE: RE: Korekta FV/02/2026/K1
+
+Decyzja: anulujemy korektę FV/02/2026/K1 i wystawiamy korektę K2. Od dziś NIP do korekt bierzemy wyłącznie z kartoteki kontrahenta, nie przepisujemy z maili.
+
+Marek Lewandowski
+Kierownik Działu Finansów | Alfa Serwis sp. z o.o.
+
+---------------------------------------------------------------------
+
+Od: Katarzyna Wójcik <k.wojcik@alfa-serwis.example>
+Do: Anna Nowak <a.nowak@beta-logistyka.example>
+Data: piątek, 6 marca 2026 13:20
+Temat: Korekta FV/02/2026/K2
+Załączniki: KOR_FV_02_2026_K2.pdf
+
+Dzień dobry,
+w załączniku korekta FV/02/2026/K2 z NIP 525-123-45-76. Korekta K1 została anulowana.
+
+Katarzyna Wójcik
+Księgowość | Alfa Serwis sp. z o.o.
+
+---------------------------------------------------------------------
+
+Od: Anna Nowak <a.nowak@beta-logistyka.example>
+Do: Katarzyna Wójcik <k.wojcik@alfa-serwis.example>
+Data: piątek, 6 marca 2026 14:02
+Temat: RE: Korekta FV/02/2026/K2
+
+Dziękuję, potwierdzam poprawność korekty K2.
+
+Anna Nowak
+Dział Księgowości | Beta Logistyka S.A.

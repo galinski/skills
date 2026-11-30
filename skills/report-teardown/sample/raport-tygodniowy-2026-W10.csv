@@ -1,0 +1,8 @@
+Region;Handlowiec;Liczba zamówień;Wartość netto (PLN);Wartość netto poprzedni tydzień (PLN);Zwroty (PLN);Wartość po zwrotach (PLN);Cel tygodniowy (PLN);Realizacja celu (%);Komentarz
+Północ;Kowalski;14;48 300,00;45 000,00;1 200,00;47 100,00;50 000;94,2;duży klient przesunął zamówienie na W11
+Północ;Mazur;9;31 750,00;29 800,00;0,00;31 750,00;35 000;90,7;
+Południe;Nowicki;17;62 400,00;58 900,00;2 150,00;60 250,00;60 000;100,4;
+Południe;Kaczmarek;6;18 900,00;22 100,00;0,00;18 900,00;30 000;63,0;urlop 2 dni
+Zachód;Wiśniewska;12;44 120,00;41 500,00;880,00;43 240,00;45 000;96,1;
+Zachód;Dąbrowski;11;39 600,00;37 250,00;450,00;39 150,00;40 000;97,9;
+RAZEM;;69;245 070,00;234 550,00;4 680,00;240 390,00;260 000;92,5;

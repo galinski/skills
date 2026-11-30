@@ -1,0 +1,47 @@
+UMOWA O ŚWIADCZENIE USŁUG INFORMATYCZNYCH nr 7/2026 (wyciąg)
+
+zawarta w Warszawie w dniu 15 stycznia 2026 r. pomiędzy:
+Beta Logistyka S.A. z siedzibą w Warszawie, zwaną dalej „Zamawiającym”,
+a
+Alfa Serwis sp. z o.o. z siedzibą w Łodzi, zwaną dalej „Wykonawcą”.
+
+§ 1. Definicje
+1. Dni Robocze – dni od poniedziałku do piątku, z wyłączeniem dni ustawowo wolnych od pracy.
+2. Godziny Robocze – godziny od 8:00 do 16:00 w Dni Robocze.
+
+§ 3. Wdrożenie
+1. Wykonawca wdroży System u Zamawiającego.
+2. Wykonawca zakończy wdrożenie w terminie 45 dni od dnia zawarcia Umowy.
+3. Po zakończeniu wdrożenia Strony podpiszą protokół odbioru końcowego.
+
+§ 4. Wady
+1. Wykonawca odpowiada za wady Systemu ujawnione po odbiorze.
+2. Wykonawca przekaże Zamawiającemu dokumentację powdrożeniową.
+3. Zamawiający zgłasza wady w terminie 14 dni od dnia odbioru końcowego.
+
+§ 5. Wynagrodzenie
+1. Wynagrodzenie płatne jest przelewem w terminie 30 dni od daty doręczenia Zamawiającemu prawidłowo wystawionej faktury.
+2. Za każdy dzień opóźnienia w zapłacie Wykonawcy przysługują odsetki ustawowe za opóźnienie w transakcjach handlowych.
+
+§ 6. Utrzymanie
+1. Wykonawca usuwa Awarię Krytyczną w ciągu 8 Godzin Roboczych od zgłoszenia.
+2. Wykonawca przekazuje Zamawiającemu raport z utrzymania do 5. dnia każdego miesiąca, za miesiąc poprzedni.
+
+§ 8. Reklamacje
+1. Zamawiający może złożyć reklamację rozliczenia w terminie 7 Dni Roboczych od otrzymania raportu, o którym mowa w § 6 ust. 2.
+
+§ 9. Czas trwania i wypowiedzenie
+1. Umowa obowiązuje do dnia 31 grudnia 2027 r.
+2. Każda ze Stron może wypowiedzieć Umowę z zachowaniem trzymiesięcznego okresu wypowiedzenia ze skutkiem na koniec miesiąca kalendarzowego.
+
+§ 10. Współpraca
+1. Zamawiający niezwłocznie powiadomi Wykonawcę o zmianie osoby kontaktowej.
+
+§ 12. Postanowienia końcowe
+1. Integralną częścią Umowy jest Załącznik nr 2 (SLA).
+
+------------------------------------------------------------
+ZAŁĄCZNIK NR 2 – SLA (wyciąg)
+
+pkt 4. Zgłoszenia wad przyjmowane są w terminie 7 dni od dnia odbioru końcowego.
+pkt 5. Czas reakcji na zgłoszenie Awarii Krytycznej: 2 Godziny Robocze.

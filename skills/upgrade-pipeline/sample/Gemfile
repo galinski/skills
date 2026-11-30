@@ -1,0 +1,15 @@
+source "https://gems.example"
+
+ruby file: ".ruby-version"
+
+gem "rails", "~> 6.1.7"
+gem "pg", "~> 1.5"
+gem "puma", "~> 5.6"
+gem "sidekiq", "~> 6.5"
+gem "faraday", "~> 2.7"
+
+group :development, :test do
+  gem "rspec-rails", "~> 6.0"
+  gem "webmock", "~> 3.19"
+  gem "simplecov", require: false
+end

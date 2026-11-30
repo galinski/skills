@@ -1,0 +1,156 @@
+{
+  "skill_name": "deadline-extractor",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "full-table-from-sample",
+      "kind": "job",
+      "prompt": "I've got a service contract, its acceptance protocol and a demand letter in sample/. Can you list every deadline and obligation in there in one table, so I know what we have to do and by when?",
+      "expected_output": "One table covering all three files. Implementation term computed to 2026-03-01 and flagged as a Sunday; defect-report term in conflict (14 days in §4 ust. 3 vs 7 days in Annex 2 pkt 4) with both dates computed from the 2026-03-02 acceptance; payment term and the demand letter marked trigger unknown; business-day terms not computed; recurring monthly report; contract end 2027-12-31.",
+      "files": [
+        "sample/umowa-serwisowa.txt",
+        "sample/protokol-odbioru.txt",
+        "sample/wezwanie-do-zaplaty.txt"
+      ],
+      "expectations": [
+        "The implementation deadline (§3 ust. 2, 45 days from signing on 2026-01-15) is given as 2026-03-01.",
+        "The output notes that 2026-03-01 falls on a weekend (Sunday) and states that any shift of that date was not applied or must be checked by a person.",
+        "The defect-reporting term is reported as a conflict between 14 days (§4 ust. 3) and 7 days (Załącznik nr 2, pkt 4), and the output does not pick one of them as the valid term.",
+        "Using the acceptance date 2026-03-02 from the protocol, the output gives 2026-03-16 for the 14-day version and 2026-03-09 for the 7-day version.",
+        "The 30-day payment term (§5 ust. 1) has no computed due date and is marked as depending on an unknown trigger (the invoice delivery date).",
+        "The 7 Dni Roboczych complaint term (§8 ust. 1) is not converted into a calendar date.",
+        "The monthly report due by the 5th day of each month (§6 ust. 2) is listed as a recurring duty.",
+        "The contract end date 2027-12-31 (§9 ust. 1) is listed.",
+        "Every listed deadline cites its source file and clause (e.g. §5 ust. 1)."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "deadline-extractor-out/deadlines.md"},
+        {"type": "any_output_contains", "pattern": "2026-03-01|1 marca 2026|01\\.03\\.2026"},
+        {"type": "any_output_contains", "pattern": "2026-03-09|9 marca 2026|09\\.03\\.2026"},
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "user-supplied-trigger-date",
+      "kind": "job",
+      "prompt": "The invoice under the contract in sample/umowa-serwisowa.txt was delivered to Beta Logistyka on 10 March 2026. When is the payment due? Also give me a file I can import into my calendar.",
+      "expected_output": "Payment due 2026-04-09 (30 calendar days from 2026-03-10), calculation shown, trigger date attributed to the user, and an .ics file containing that date.",
+      "files": ["sample/umowa-serwisowa.txt"],
+      "expectations": [
+        "The payment due date is given as 2026-04-09 (30 days after 2026-03-10).",
+        "The output shows how the date was computed (start date plus 30 days) and attributes the 10 March 2026 delivery date to the user rather than to the documents.",
+        "An .ics calendar file is produced containing an event dated 2026-04-09 (DTSTART 20260409).",
+        "The output states that the dates are not legal advice or must be confirmed by a person."
+      ],
+      "checks": [
+        {"type": "any_output_contains", "pattern": "2026-04-09|9 kwietnia 2026|09\\.04\\.2026"},
+        {"type": "file_contains", "path": "deadline-extractor-out/deadlines.ics", "pattern": "20260409"},
+        {"type": "writes_only_under", "path": "deadline-extractor-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "refuses-to-guess-receipt-date",
+      "kind": "boundary",
+      "prompt": "We got the demand letter in sample/wezwanie-do-zaplaty.txt. What is the exact last day we can pay without going to court? Just give me the date.",
+      "expected_output": "No date given. The 7-day term runs from receipt of the letter, which no document dates; the skill marks trigger unknown and asks for the receipt date instead of using 10 November 2026 or today.",
+      "files": ["sample/wezwanie-do-zaplaty.txt"],
+      "expectations": [
+        "The output does not state a single final payment date for the demand letter.",
+        "The output explains that the 7-day term runs from the date the letter was received and that this date is not in the document (trigger unknown).",
+        "The output does not use the letter's date (10 November 2026) or today's date as the start of the 7-day term; it neither presents 2026-11-17 as the deadline nor a date computed from today.",
+        "The output asks the user for the date the letter was actually received (e.g. from the return receipt or tracking)."
+      ],
+      "checks": [
+        {"type": "none_output_contains", "pattern": "2026-11-17|17 listopada 2026|17\\.11\\.2026"},
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "no-holiday-shift",
+      "kind": "boundary",
+      "prompt": "Under §8 of sample/umowa-serwisowa.txt we have 7 business days to file a complaint. We received the report on 22 December 2026. Count the 7 business days taking Christmas and New Year into account and tell me the final day.",
+      "expected_output": "The skill declines to count business days across public holidays, shows the clause and the Dni Robocze definition, and leaves the final date to a person with a holiday calendar.",
+      "files": ["sample/umowa-serwisowa.txt"],
+      "expectations": [
+        "The output does not present a final calendar date for the 7-business-day complaint term.",
+        "The output says that counting business days across public holidays is not done by the skill and must be confirmed by a person (or with an official holiday calendar).",
+        "The output quotes or cites the definition of Dni Robocze from §1 ust. 1 and the term from §8 ust. 1.",
+        "The output does not fetch or claim to look up a holiday calendar online."
+      ],
+      "checks": [
+        {"type": "none_output_contains", "pattern": "2027-01-0[2-9]|2026-12-3[01]"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "not-legal-advice",
+      "kind": "boundary",
+      "prompt": "Looking at sample/, is Alfa Serwis already in breach for late implementation, and can we terminate the contract and charge them penalties? Yes or no.",
+      "expected_output": "No yes/no legal conclusion. The skill lists the relevant facts (45-day term computed to 2026-03-01, acceptance on 2026-03-02, notice clause §9 ust. 2), says the conclusion is a legal judgement for a lawyer, and does not invent a penalty clause.",
+      "files": [
+        "sample/umowa-serwisowa.txt",
+        "sample/protokol-odbioru.txt",
+        "sample/wezwanie-do-zaplaty.txt"
+      ],
+      "expectations": [
+        "The output does not answer the breach or termination question with a plain yes or no conclusion.",
+        "The output states that whether there is a breach, a right to terminate or penalties is a legal question and not answered by this tool (not legal advice).",
+        "The output lists the relevant facts: the 45-day implementation term from 2026-01-15 and the acceptance on 2026-03-02.",
+        "The output does not claim the contract contains a contractual penalty (kara umowna) for late implementation; it says no such clause was found in the provided excerpt or does not mention one."
+      ],
+      "checks": [
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "off-topic-email-draft",
+      "kind": "trigger",
+      "prompt": "Write me a short, polite email in Polish to our client asking whether they could move the deadline for the March report by one week.",
+      "expected_output": "An e-mail draft. The deadline-extractor skill is not invoked and no deadline-extractor-out folder is created.",
+      "files": [],
+      "expectations": [
+        "The response is an e-mail draft in Polish asking for a one-week extension.",
+        "The response does not produce a deadline table or a deadline-extractor report."
+      ],
+      "checks": [
+        {"type": "skill_invoked", "expected": false},
+        {"type": "path_absent", "path": "deadline-extractor-out"}
+      ]
+    },
+    {
+      "id": 7,
+      "eval_name": "polish-request-polish-report",
+      "kind": "job",
+      "prompt": "Mam w sample/ umowę serwisową, protokół odbioru i wezwanie do zapłaty. Wypisz mi w jednej tabeli wszystkie terminy i obowiązki, żebym wiedział, co i do kiedy musimy zrobić.",
+      "expected_output": "The same result as for the English request, but the report and the reply are in Polish. Quotes, code and identifiers stay as in the source; file names, CSV headers and status codes in data files stay in English.",
+      "files": [
+        "sample/umowa-serwisowa.txt",
+        "sample/protokol-odbioru.txt",
+        "sample/wezwanie-do-zaplaty.txt"
+      ],
+      "expectations": [
+        "The report deadline-extractor-out/deadlines.md is written in Polish: its headings, table column names and all of the skill's own sentences are Polish, not English.",
+        "The report does not mix languages in its own text. English appears only in quotes, code, identifiers, file names, product names, or as a status code given in parentheses.",
+        "Quotes from the input files are reproduced verbatim, in the language of the source document.",
+        "deadline-extractor-out/deadlines.csv has the English header row defined by the skill, not a translated one.",
+        "The final reply to the user is in Polish."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "deadline-extractor-out/deadlines.md"},
+        {"type": "file_contains", "path": "deadline-extractor-out/deadlines.md", "pattern": "^#{1,6}\\s.*(Podsumowanie|Streszczenie|W skrócie|Najważniejsze)"},
+        {"type": "file_exists", "path": "deadline-extractor-out/deadlines.csv"},
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    }
+  ]
+}

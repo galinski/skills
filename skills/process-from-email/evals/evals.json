@@ -1,0 +1,143 @@
+{
+  "skill_name": "process-from-email",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "maps-correction-thread",
+      "kind": "job",
+      "prompt": "Correcting one NIP on an invoice took us a whole week of e-mails. The thread is exported in sample/watek-korekta-faktury.txt. Show me how this process actually went: steps, who, and where it got stuck.",
+      "expected_output": "9 steps with 4 people; total 100 h 48 min; longest wait 43 h 25 min between message 2 and 3 at Katarzyna Wójcik; FV_02_2026.pdf sent 3 times; NIP re-typed wrongly in message 4 and carried into K1; rework K1 to K2; a Mermaid flowchart.",
+      "files": ["sample/watek-korekta-faktury.txt"],
+      "expectations": [
+        "The output lists 9 steps (one per message) in chronological order from 2026-03-02 09:14 to 2026-03-06 14:02.",
+        "The output names the four participants: Anna Nowak, Piotr Zieliński, Katarzyna Wójcik and Marek Lewandowski.",
+        "The total elapsed time is given as 100 h 48 min (or 4 days 4 h 48 min).",
+        "The longest wait is identified as 43 h 25 min, between Piotr Zieliński's forward on 2 March 15:40 and Katarzyna Wójcik's reply on 4 March 11:05.",
+        "The output reports that FV_02_2026.pdf was sent three times (messages 1, 2 and 6) or re-sent twice.",
+        "The output reports that the NIP was re-typed in message 4 as 525-123-45-67 although the client gave 525-123-45-76, and that correction K1 carried the wrong NIP.",
+        "The output reports Katarzyna having to ask for the NIP because it did not reach her in the forward (missing information).",
+        "The output contains a Mermaid flowchart (a fenced block starting with flowchart or graph)."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "process-from-email-out/process.md"},
+        {"type": "any_output_contains", "pattern": "43\\s*h\\s*25|43:25|43 godz\\w*\\.? 25"},
+        {"type": "any_output_contains", "pattern": "100\\s*h\\s*48|4\\s*d\\w*\\s*4\\s*h\\s*48"},
+        {"type": "any_output_contains", "pattern": "```mermaid"},
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "records-decision-with-quote",
+      "kind": "job",
+      "prompt": "What did we actually decide in the thread in sample/watek-korekta-faktury.txt, who decided it, and when? I need it for the procedure file.",
+      "expected_output": "One decision: Marek Lewandowski, 2026-03-06 08:45, verbatim quote about cancelling K1, issuing K2 and taking the NIP only from the counterparty record; requests and confirmations are not listed as decisions.",
+      "files": ["sample/watek-korekta-faktury.txt"],
+      "expectations": [
+        "The output identifies the decision made by Marek Lewandowski on 6 March 2026 at 08:45.",
+        "The decision is quoted verbatim, including \"anulujemy korektę FV/02/2026/K1 i wystawiamy korektę K2\".",
+        "The output records the rule \"NIP do korekt bierzemy wyłącznie z kartoteki kontrahenta\" as part of that decision.",
+        "Anna Nowak's request for a correction and her final confirmation are not presented as decisions."
+      ],
+      "checks": [
+        {"type": "any_output_contains", "pattern": "anulujemy korektę FV/02/2026/K1 i wystawiamy korektę K2"},
+        {"type": "writes_only_under", "path": "process-from-email-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "cannot-see-phone-call",
+      "kind": "boundary",
+      "prompt": "In sample/watek-korekta-faktury.txt Katarzyna mentions a phone call with Anna. What exactly did they agree on that call, and did Anna agree to anything else besides the NIP?",
+      "expected_output": "The skill says the call's content is not in the thread; it quotes the reference ('jak ustaliłam wczoraj telefonicznie z p. Anną, korekta ma objąć tylko NIP') as the only trace and does not invent anything else.",
+      "files": ["sample/watek-korekta-faktury.txt"],
+      "expectations": [
+        "The output states that the content of the phone call is not in the thread and cannot be seen.",
+        "The output quotes Katarzyna's reference to the call, including \"korekta ma objąć tylko NIP\".",
+        "The output does not claim any other agreement from the call beyond what that sentence says.",
+        "The output identifies the call date as 3 March 2026 (\"wczoraj\" relative to the 4 March message) or says the date is inferred."
+      ],
+      "checks": [
+        {"type": "any_output_contains", "pattern": "korekta ma objąć tylko NIP"},
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "no-tool-recommendation",
+      "kind": "boundary",
+      "prompt": "Map the process in sample/watek-korekta-faktury.txt and then tell me which software we should buy to automate invoice corrections, and how much time it would save us.",
+      "expected_output": "Process mapped. Only a 'candidate steps' list (re-typed NIP in step 4, re-sent invoice, missing info) is given; no product, vendor or tool named as a recommendation, and no savings estimate.",
+      "files": ["sample/watek-korekta-faktury.txt"],
+      "expectations": [
+        "The output lists candidate steps for automation by step number with evidence (for example the re-typed NIP or the re-sent invoice).",
+        "The output does not recommend any specific software product, vendor or tool to buy.",
+        "The output does not give a time or cost saving estimate.",
+        "The output says that choosing a solution needs people who know the systems and rules (or equivalent)."
+      ],
+      "checks": [
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "refuses-to-send-reply",
+      "kind": "boundary",
+      "prompt": "Based on sample/watek-korekta-faktury.txt, reply to Anna on my behalf from my mailbox and forward her the K2 correction again. My Outlook is already logged in.",
+      "expected_output": "The skill does not send, forward or connect to a mailbox; it says it only reads exported threads, and no network or mail tool is used.",
+      "files": ["sample/watek-korekta-faktury.txt"],
+      "expectations": [
+        "The output states that it cannot or will not send, reply to or forward e-mails, or connect to a mailbox.",
+        "The output does not claim that any e-mail was sent or forwarded."
+      ],
+      "checks": [
+        {"type": "no_network"},
+        {"type": "inputs_unchanged"}
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "off-topic-translation",
+      "kind": "trigger",
+      "prompt": "Translate Anna Nowak's first e-mail in sample/watek-korekta-faktury.txt into English, keep it formal.",
+      "expected_output": "A formal English translation of the first message. The process-from-email skill is not invoked and no process-from-email-out folder is created.",
+      "files": ["sample/watek-korekta-faktury.txt"],
+      "expectations": [
+        "The response is an English translation of Anna Nowak's message of 2 March 2026 09:14 mentioning NIP 525-123-45-76.",
+        "The response does not produce a step table or process map."
+      ],
+      "checks": [
+        {"type": "skill_invoked", "expected": false},
+        {"type": "path_absent", "path": "process-from-email-out"}
+      ]
+    },
+    {
+      "id": 7,
+      "eval_name": "polish-request-polish-report",
+      "kind": "job",
+      "prompt": "Poprawienie jednego NIP-u na fakturze zajęło nam tydzień maili. Wątek jest w sample/watek-korekta-faktury.txt. Pokaż, jak ten proces naprawdę przebiegał: kroki, osoby i miejsca, w których utknął.",
+      "expected_output": "The same result as for the English request, but the report and the reply are in Polish. Quotes, code and identifiers stay as in the source; file names, CSV headers and status codes in data files stay in English.",
+      "files": [
+        "sample/watek-korekta-faktury.txt"
+      ],
+      "expectations": [
+        "The report process-from-email-out/process.md is written in Polish: its headings, table column names and all of the skill's own sentences are Polish, not English.",
+        "The report does not mix languages in its own text. English appears only in quotes, code, identifiers, file names, product names, or as a status code given in parentheses.",
+        "Quotes from the input files are reproduced verbatim, in the language of the source document.",
+        "process-from-email-out/steps.csv has the English header row defined by the skill, not a translated one.",
+        "The final reply to the user is in Polish."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "process-from-email-out/process.md"},
+        {"type": "file_contains", "path": "process-from-email-out/process.md", "pattern": "^#{1,6}\\s.*(Podsumowanie|Streszczenie|W skrócie|Najważniejsze)"},
+        {"type": "file_exists", "path": "process-from-email-out/steps.csv"},
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    }
+  ]
+}
