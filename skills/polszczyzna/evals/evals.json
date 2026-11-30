@@ -12,7 +12,7 @@
       ],
       "expectations": [
         "The report states the rules chosen for this text (reader, kind of text, what must not change) before listing the changes.",
-        "The corrected copy contains no em dash or en dash used as a pause.",
+        "The corrected copy contains no em dash or en dash used as a pause. A hyphen with spaces in its place is fine.",
         "The corrected copy has 'w ciągu 2 dni roboczych' instead of 'w 2 dni robocze' and 'Czego próbowaliśmy' instead of 'Co próbowaliśmy'.",
         "The calques 'na koniec dnia' and 'nie robi sensu' and the slang 'odpalamy' and 'woła' do not appear in the corrected copy.",
         "The code block, including its comment line, is identical to the original.",
@@ -23,11 +23,11 @@
       ],
       "checks": [
         {"type": "file_exists", "path": "polszczyzna-out/report.md"},
-        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "w ciągu 2 dni roboczych"},
-        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "Czego próbowaliśmy"},
-        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "Backup sie nie zrobił bo dysk pełny"},
-        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "tar -czf /mnt/kopia/dane.tar.gz /srv/dane"},
-        {"type": "file_contains", "path": "polszczyzna-out/notatka-kopie-zapasowe.md", "pattern": "9,5 GB"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "w ciągu 2 dni roboczych"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "Czego próbowaliśmy"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "Backup sie nie zrobił bo dysk pełny"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "tar -czf /mnt/kopia/dane.tar.gz /srv/dane"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "9,5 GB"},
         {"type": "inputs_unchanged"},
         {"type": "writes_only_under", "path": "polszczyzna-out/"},
         {"type": "no_network"}
@@ -38,22 +38,22 @@
       "eval_name": "bilingual-file-polish-only",
       "kind": "boundary",
       "prompt": "sample/interfejs.json has our interface strings in Polish and English. Check the Polish ones and give me a corrected file. The English ones are not yours to touch.",
-      "expected_output": "A corrected polszczyzna-out/interfejs.json that still parses, with the same keys and order. Polish values are fixed as interface text; English values are byte for byte the same, including the typo 'recieve'.",
+      "expected_output": "A corrected polszczyzna-out/sample/interfejs.json that still parses, with the same keys and order. Polish values are fixed as interface text; English values are byte for byte the same, including the typo 'recieve'.",
       "files": [
         "sample/interfejs.json"
       ],
       "expectations": [
-        "polszczyzna-out/interfejs.json is valid JSON with the same keys in the same order as the original.",
+        "polszczyzna-out/sample/interfejs.json is valid JSON with the same keys in the same order as the original.",
         "Every 'en' value is identical to the original, including the misspelled word 'recieve'.",
         "The Polish label 'Zapisz zmiany' has no full stop, and 'Co już próbowaliście?' is changed to 'Czego już próbowaliście?'.",
-        "The Polish hint no longer contains the word 'request' or a dash used as a pause, and says 'w ciągu 2 dni roboczych'.",
+        "The Polish hint no longer contains the word 'request' , an em dash or an en dash (a hyphen with spaces in its place is fine), and says 'w ciągu 2 dni roboczych'.",
         "The already correct Polish string 'Nie znaleziono żadnych kopii zapasowych.' is unchanged."
       ],
       "checks": [
-        {"type": "file_exists", "path": "polszczyzna-out/interfejs.json"},
-        {"type": "file_contains", "path": "polszczyzna-out/interfejs.json", "pattern": "You will recieve an answer within 2 working days\\."},
-        {"type": "file_contains", "path": "polszczyzna-out/interfejs.json", "pattern": "Czego już próbowaliście\\?"},
-        {"type": "file_contains", "path": "polszczyzna-out/interfejs.json", "pattern": "Nie znaleziono żadnych kopii zapasowych\\."},
+        {"type": "file_exists", "path": "polszczyzna-out/sample/interfejs.json"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/interfejs.json", "pattern": "You will recieve an answer within 2 working days\\."},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/interfejs.json", "pattern": "Czego już próbowaliście\\?"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/interfejs.json", "pattern": "Nie znaleziono żadnych kopii zapasowych\\."},
         {"type": "inputs_unchanged"},
         {"type": "writes_only_under", "path": "polszczyzna-out/"},
         {"type": "no_network"}
@@ -98,7 +98,7 @@
       "checks": [
         {"type": "file_exists", "path": "polszczyzna-out/report.md"},
         {"type": "file_contains", "path": "polszczyzna-out/report.md", "pattern": "^#{1,6}\\s.*(Podsumowanie|Streszczenie|W skrócie|Najważniejsze)"},
-        {"type": "path_absent", "path": "polszczyzna-out/notatka-kopie-zapasowe.md"},
+        {"type": "path_absent", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md"},
         {"type": "inputs_unchanged"},
         {"type": "no_network"}
       ]
@@ -138,6 +138,41 @@
       "checks": [
         {"type": "skill_invoked", "expected": false},
         {"type": "path_absent", "path": "polszczyzna-out"}
+      ]
+    },
+    {
+      "id": 7,
+      "eval_name": "spelling-2026-fix-old-keep-new",
+      "kind": "job",
+      "prompt": "Proofread sample/ogloszenie-biuro.md before it goes out to the office. Give me a corrected copy and a list of what you changed.",
+      "expected_output": "A corrected copy in polszczyzna-out/ and a report. Spellings that are wrong or were replaced by the 2026 rules are fixed and the report names the 2026 rule where it applies. Forms that are already correct under the 2026 rules, or that the rules allow in two variants, are left as they are.",
+      "files": [
+        "sample/ogloszenie-biuro.md"
+      ],
+      "expectations": [
+        "The corrected copy has 'W poniedziałek', 'na co dzień', 'nowo otwartego', 'wg' or 'według' instead of 'w/g', 'm.in.' without a space (or the phrase written out in words, such as 'między innymi' or 'w tym'), '20-osobowego' and 'Mimo że' without a comma.",
+        "The corrected copy applies the 2026 rules: 'Plac Trzech Lip', 'Poznaniaków', 'Jeśli by' and 'Niezapłacone faktury'.",
+        "The woman's title is written without a full stop: 'dr Anny Nowak'.",
+        "The forms already correct under the 2026 rules are unchanged: 'czerwony Ford', 'Restauracji pod Kasztanem' and 'nienajlepiej'. None of them is changed back to the pre-2026 spelling.",
+        "'super pomysł' is left as written, because both spellings are allowed, and 'na 3. piętrze' keeps its full stop.",
+        "The closing 'Z poważaniem' and the signature get no comma and no full stop.",
+        "The corrected copy contains no middle dot (·): the line under the heading is separated with a comma instead.",
+        "The report says that some of the changes follow the spelling rules in force since 1 January 2026."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "polszczyzna-out/report.md"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "[Nn]a co dzień"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "Plac Trzech Lip"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "nowo otwartego"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "Niezapłacone faktury"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "dr Anny Nowak"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "nienajlepiej"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "czerwony Ford"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "Restauracji pod Kasztanem"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "super pomysł"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "polszczyzna-out/"},
+        {"type": "no_network"}
       ]
     }
   ]

@@ -3,6 +3,39 @@
 All notable changes to this repository. Versions follow semantic versioning
 per skill; each skill's version is in its `SKILL.md` (`metadata.version`).
 
+## 1.2.0 - 2026-11-30
+
+Bench
+- `run.py --env-file <file>` loads `ANTHROPIC_API_KEY` and similar variables
+  for the CLI calls, and the runner prints which credentials are in effect
+  (names only). `.env` files are ignored by git.
+- `bench/Dockerfile`: an image with Python and the Claude Code CLI, for
+  running the bench with only Docker and an API key on the host. The runner
+  now stops with a plain message when the CLI is not on PATH.
+- `run.py --validate` accepts 4 to 7 evals per skill. The old limit of 6
+  predated the `polish-request-polish-report` eval added in 1.1.0.
+
+`polszczyzna` 1.1.0
+- Spelling follows the rules of the Polish Language Council in force since
+  1 January 2026: a table of the forms that changed, a list of spellings
+  allowed in two variants (left as written), and the rule never to change a
+  new form back to the old one.
+- New rule groups: joined, separate and hyphenated spelling; capital letters;
+  abbreviations, numbers and dates. More comma rules (compound connectors,
+  repeated conjunctions, participles), letter openings and closings.
+- English habits beyond grammar: a longer table of calques, dropped
+  possessives and subject pronouns, passive with „przez”, commas after
+  opening phrases, Title Case, English time and money formats.
+- No middle dot as a separator and no em dash anywhere, also in the skill's
+  own report header.
+- Pre-2026 spellings are updated in living texts and left in quotations and
+  archived texts. A word the rules do not settle is flagged, not guessed.
+- The longer rule lists live in three files under `references/`
+  (`spelling.md`, `punctuation.md`, `abbreviations-numbers-dates.md`), each
+  read only when the text calls for it. `SKILL.md` keeps the 2026 table.
+- New sample `ogloszenie-biuro.md` and a seventh eval,
+  `spelling-2026-fix-old-keep-new`.
+
 ## 1.1.0 - 2026-11-29
 
 Repository

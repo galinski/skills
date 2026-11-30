@@ -5,3 +5,7 @@ bench/results/runs/
 *-out/
 __pycache__/
 .DS_Store
+# Local credentials for bench/run.py --env-file. Never commit.
+.env
+.env.*
+*.env

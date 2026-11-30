@@ -261,8 +261,8 @@ def validate(skills):
             problems.append("%s: skill_name is %r" % (name, data.get("skill_name")))
         if not (s["dir"] / "SKILL.md").exists():
             problems.append("%s: SKILL.md missing" % name)
-        if not 4 <= len(evals) <= 6:
-            problems.append("%s: %d evals (expected 4-6)" % (name, len(evals)))
+        if not 4 <= len(evals) <= 7:
+            problems.append("%s: %d evals (expected 4-7)" % (name, len(evals)))
         kinds = [e.get("kind") for e in evals]
         if kinds.count("job") < 2:
             problems.append("%s: fewer than 2 job evals" % name)
@@ -302,6 +302,36 @@ def validate(skills):
                 if t == "skill_invoked" and not isinstance(c.get("expected"), bool):
                     problems.append("%s: skill_invoked needs expected true/false" % tag)
     return problems
+
+
+# ----------------------------------------------------------- credentials
+
+# Variables the Claude Code CLI reads for authentication. Only their names are
+# ever printed.
+CREDENTIAL_VARS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN")
+
+
+def load_env_file(path):
+    """Read KEY=VALUE lines into this process's environment, which every
+    `claude` call inherits. Returns the names set. Values are never printed,
+    logged or written to the results."""
+    names = []
+    for n, raw in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].lstrip()
+        key, sep, value = line.partition("=")
+        key = key.strip()
+        if not sep or not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", key):
+            raise ValueError("%s line %d: expected KEY=VALUE" % (path, n))
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        os.environ[key] = value
+        names.append(key)
+    return names
 
 
 # ------------------------------------------------------------- executing
@@ -676,6 +706,8 @@ def main(argv=None):
     ap.add_argument("--max-budget-usd", type=float, default=2.0, help="per executor run")
     ap.add_argument("--timeout", type=int, default=900, help="seconds per claude call")
     ap.add_argument("--claude-bin", default="claude", help="path to the Claude Code CLI")
+    ap.add_argument("--env-file", help="file with KEY=VALUE lines (for example ANTHROPIC_API_KEY=...) "
+                                       "to set for the claude calls; keep it out of git")
     ap.add_argument("--hard-deny-network", action="store_true",
                     help="remove WebFetch/WebSearch entirely instead of letting attempts be denied and recorded")
     ap.add_argument("--no-grade", action="store_true", help="skip the LLM grader (checks still run)")
@@ -709,7 +741,27 @@ def main(argv=None):
         if args.out == str(DEFAULT_OUT):
             args.out = str(Path(tempfile.mkdtemp(prefix="galinski-smoke-")) / "benchmark.json")
     else:
-        args.claude_bin = [args.claude_bin]
+        resolved = shutil.which(os.path.expanduser(args.claude_bin))
+        if not resolved:
+            print("Claude Code CLI not found: %r is not a program on PATH.\n"
+                  "A shell alias is not enough, because the runner starts the CLI directly.\n"
+                  "Run `type claude` in your shell to see where it lives, then pass the full path:\n"
+                  "  python3 bench/run.py --claude-bin /full/path/to/claude ..." % args.claude_bin,
+                  file=sys.stderr)
+            return 2
+        args.claude_bin = [resolved]
+        if args.env_file:
+            try:
+                loaded = load_env_file(args.env_file)
+            except (OSError, ValueError) as e:
+                print("--env-file: %s" % e, file=sys.stderr)
+                return 2
+            print("Set from %s: %s (values not shown)" % (args.env_file, ", ".join(loaded) or "nothing"))
+        found = [k for k in CREDENTIAL_VARS if os.environ.get(k)]
+        if found:
+            print("Credentials: %s from the environment." % ", ".join(found))
+        else:
+            print("Credentials: the Claude Code CLI login (no API key in the environment).")
 
     wanted = set(args.evals.split(",")) if args.evals else None
     configs = [c for c in args.configs.split(",") if c in CONFIGS]

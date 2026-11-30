@@ -2,7 +2,8 @@
 name: polszczyzna
 description: >-
   Proofreads Polish text so it reads as natural, correct Polish: grammar,
-  punctuation, typography, word order, tense, calques from English and
+  spelling under the rules in force since 1 January 2026, punctuation,
+  typography, word order, tense, calques from English and
   developer slang. It first decides which rules fit this particular text (who
   reads it, what kind of text it is) and only then edits. Use it whenever
   someone asks to check, proofread or fix Polish ("sprawdź polszczyznę", "popraw
@@ -18,7 +19,7 @@ compatibility: >-
   only. No network access needed or used.
 allowed-tools: Read, Glob, Grep
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   group: office
   author: GALINSKI Studio
   sample: composite
@@ -94,9 +95,67 @@ reading the edits.
 
 ### 2. Apply the fixed rules
 
+**Spelling: the rules in force since 1 January 2026**
+
+The source is "Zasady pisowni i interpunkcji polskiej", published by the
+Polish Language Council (Rada Języka Polskiego) and binding from 1 January
+2026. Most Polish text in existence was written before that date, so the old
+spelling will often look right to you. Where your instinct and the list below
+disagree, the list wins. Never change a new form back to the old one.
+
+Changed in 2026. The form on the left is now the only correct one:
+
+| Write | Not | Rule |
+|---|---|---|
+| Warszawianin, Poznaniacy, Mokotowianka | warszawianin, poznaniacy | Inhabitants of towns, districts and villages take a capital, like nations. |
+| nieznający, niepalący, niezapłacona faktura | nie znający, nie zapłacona | "nie" is joined with every adjectival participle, whatever its reading. |
+| niedroższy, nienajlepszy, nielepiej, nienajlepiej | nie droższy, nie najlepiej | "nie" is joined with adjectives and the adverbs made from them in every degree. |
+| jeśli by, czy by, to by | jeśliby, czyby | "-by" is separate after a conjunction. The single words stay: aby, żeby, gdyby, jakby, choćby, chociażby, czyżby, byleby, oby, niby. |
+| czerwony Ford, stara Nokia, dwie Toyoty | czerwony ford | A brand name keeps its capital for a single item too. Lowercase only when generic: adidasy, pampersy. |
+| koncert chopinowski, wiersz miłoszowski | Chopinowski | Adjectives in -owski from personal names are lowercase in both senses. |
+| półżartem, półserio; pół-Polka, pół-Francuzka | pół żartem, pół serio | New spelling of paired "pół". |
+| nibyartysta, quasinauka | niby-artysta, quasi-nauka | Joined. A hyphen only before a capital: quasi-Polak, super-Europejczyk. |
+| Aleja Róż, Plac Zbawiciela, Park Kościuszki, Most Poniatowskiego, Rondo, Zamek, Kościół, Pomnik, Cmentarz, Osiedle | aleja Róż, plac Zbawiciela | The word naming the kind of place is part of the name. Only "ulica" stays lowercase: ulica Marii Konopnickiej. Abbreviations follow: Al., Pl., but ul. |
+| Restauracja pod Żaglami, Hotel pod Różą, Kawiarnia Literacka, Teatr Wielki | restauracja Pod Żaglami | All words capital except prepositions. The older "bar Flisak", "zajazd U Kmicica" stays allowed. |
+| Nagroda Nobla, Nagroda Literacka Gdynia, Honorowy Obywatel Miasta Krakowa | nagroda Nobla | Awards, medals and honorary titles: all words capital. "nagroda Złota Palma" stays allowed. |
+| Kometa Halleya | kometa Halleya | |
+
+Not changed: a generic word before a geographic name stays lowercase
+("cieśnina Bosfor", "pustynia Gobi", "wyspa Uznam"). A capital-letter variant
+was announced and then withdrawn in October 2025, and still appears in some
+printed copies of the rules.
+
+Both spellings are correct. Do not "fix" either one; only make the text use
+one of them throughout:
+
+- super, ekstra, eko, mini, maksi, mega, makro, wege with a lowercase word:
+  "superpomysł" or "super pomysł", "ekożywność" or "eko żywność";
+- paired words: "tuż-tuż", "tuż, tuż" or "tuż tuż";
+- titles of TV, radio and online programmes: "Szkło kontaktowe" or "Szkło
+  Kontaktowe";
+- words made from acronyms: "PSL-owski" or "peeselowski";
+- informal names of nations: "angol" or "Angol";
+- courtesy capitals ("Pan", "Państwo", "Ty", "Zarząd", "Sąd", "Uczelnia"):
+  the author's choice.
+
+**More rules, in `references/`**
+
+The rules above are needed for every text. The rest are split by subject.
+Read a file in full before the correctness pass whenever its condition is
+met. If in doubt, read it: each is under 60 lines.
+
+| File | Covers | Read when |
+|---|---|---|
+| `references/spelling.md` | Joined, separate and hyphenated spelling ("na co dzień", "nowo otwarty", "80-letni", "nie" with other words); capital and lowercase letters | Always, except for a handful of one-word interface labels. |
+| `references/punctuation.md` | Compound connectors ("mimo że"), repeated conjunctions, insertions, forms of address, letter openings and closings, colon, question mark, quotation marks | The text has full sentences: articles, notes, instructions, e-mails, letters. |
+| `references/abbreviations-numbers-dates.md` | Full stops in abbreviations ("dr", "m.in.", "wg"), titles before names, acronyms with endings, ordinal numbers, dates | The text contains an abbreviation, an acronym, a title before a name, a date or a number written in digits. |
+
+If a file cannot be read, say so in the report and apply only the rules in
+this file.
+
 **Correctness**
 
-- Spelling, inflection, agreement of gender, number and case.
+- Inflection, agreement of gender, number and case.
 - Verb government: "próbować czegoś" (not "co"), "używać czegoś", "szukać
   czegoś", "dotyczyć czegoś", "w ciągu 2 dni" (not "w 2 dni" for a deadline).
 - One tense and one grammatical person within a passage. Do not drift from
@@ -109,16 +168,23 @@ reading the edits.
 - Comma before: że, żeby, który, bo, ponieważ, gdy, kiedy, jeśli, zanim,
   dopóki, czy (in a subordinate clause), ale, lecz, a (contrast), tylko.
 - No comma before a single "i", "oraz", "albo", "lub".
-- No comma in a comparison without a verb: "tak dobry jak testy", "tak jak
-  każdy inny". Comma when a clause follows: "tak, jak ustaliliśmy".
-- Participle phrases are set off with commas.
+- Also before: czyli, to znaczy, to jest, więc, dlatego, toteż, zatem,
+  natomiast, jednak, zaś, when they join clauses or add an explanation.
+- No comma in a comparison without a verb, after jak, niż, niczym, jako: "tak
+  dobry jak testy", "szybszy niż wczoraj". Comma when a clause follows: "tak,
+  jak ustaliliśmy".
 - A semicolon is not a pause. Use a full stop.
 
 **Typography**
 
-- No em dashes and no en dashes used as a pause. Use a full stop, a comma or a
-  colon, or rebuild the sentence.
-- Ranges in running text in words: "od 30 do 50".
+- No em dash (—) anywhere, and no en dash (–) used as a pause. Replace it
+  with a hyphen with a space on each side: "Backup był - ale nikt go nie
+  sprawdził." A plain swap is enough. Do not rebuild the sentence for it.
+- No middle dot (·) as a separator, in running text, headings, bylines or
+  lines of details. Replace it with a comma.
+- Ranges in running text in words: "od 30 do 50". In tables, dates and other
+  tight places: digits with an en dash and no spaces, "2–3", "2024–2026".
+  This is the one place an en dash stays.
 - Polish quotation marks: „tak”. Apostrophe: ’.
 - Decimal comma: "1,25", "9,5 GB". Thousands: "55 tys.", "10 000".
 - Dates: "21 października 2026 roku", "w 2023 roku" (not "w 2023").
@@ -163,10 +229,44 @@ skill, API, commit, pull request (PR), pipeline, framework, webhook, proxy,
 CDN. In a text for non-specialists explain such a term once, in plain words,
 where it first appears: "pipeline, czyli zautomatyzowany ciąg kroków".
 
-Calques to catch: "robi sens", "na koniec dnia", "adresować problem",
-"dedykowany" (when it means "przeznaczony"), "robi za" (write "pełni rolę").
-If a phrase only makes sense after translating it back into English, rewrite
-it.
+**English habits** (calques in words, grammar and form)
+
+Correct grammar is not enough. A text can pass every rule above and still
+read as translated English. If a phrase only makes sense after translating it
+back into English, rewrite it.
+
+| Instead of | Write |
+|---|---|
+| robi sens | ma sens |
+| na koniec dnia | ostatecznie, w sumie |
+| adresować problem | zająć się problemem, rozwiązać problem |
+| dedykowany (when it means "meant for") | przeznaczony, osobny |
+| robi za | pełni rolę |
+| robi różnicę | ma znaczenie |
+| wspiera (a format, a browser) | obsługuje |
+| aplikować (changes; for a job) | wprowadzać, stosować; ubiegać się |
+| wydaje się być | wydaje się |
+| tak szybko, jak to możliwe | jak najszybciej |
+| na ten moment, w tym momencie | obecnie, na razie, teraz |
+| być na tej samej stronie | rozumieć coś tak samo |
+| dostarczać wartość | przynosić korzyść, pomagać |
+| lokalizacja (of a file, an office) | miejsce, położenie, adres |
+| definitywnie (for "definitely") | zdecydowanie, na pewno |
+| ewentualnie (for "eventually") | w końcu, ostatecznie |
+| Mam nadzieję, że ten e-mail zastanie Cię w dobrym zdrowiu. | Cut it and start with the matter. |
+
+- Possessives that Polish leaves out: "Wpisz hasło", not "Wpisz swoje hasło".
+- Subject pronouns that Polish leaves out: "Oferujemy", "Możesz", not "My
+  oferujemy", "Ty możesz".
+- Passive with "przez": "Administrator usunął plik", not "Plik został
+  usunięty przez administratora". "Służy do", not "jest używany do".
+- No comma after an opening phrase: "W 2023 roku firma…", "Jednak nie
+  wszystko…", not "W 2023 roku, firma…", "Jednak, nie wszystko…".
+- No comma before the "i" that closes a list.
+- Headings and titles in sentence case, not Title Case.
+- "np.", "tj.", "itd.", not "e.g.", "i.e.", "etc.".
+- Time and money the Polish way: "o 15.00" or "15:00", "100 zł", "100
+  dolarów". Not "3 PM", "$100", "PLN 100".
 
 Foreign words are inflected the Polish way: "workspace’u", "pipeline’em"
 (apostrophe after a silent letter), "CMS-a", "VPN-em" (hyphen after an
@@ -175,7 +275,7 @@ abbreviation), "WordPressa", "Dockera" (no apostrophe).
 ### 3. Edit in three passes
 
 1. **Correctness**: grammar, spelling, punctuation.
-2. **Readability**: sentence shape, word order, slang, calques, terms.
+2. **Readability**: sentence shape, word order, slang, English habits, terms.
 3. **Typography and consistency**: dashes, quotes, numbers, and whether the
    same thing has the same name everywhere in the text.
 
@@ -186,8 +286,10 @@ stumble, fix that place.
 
 `review` mode writes into `./polszczyzna-out/`:
 
-- one corrected copy per input file, at the same relative path and with the
-  same file name, structure, keys, order and escaping as the original;
+- one corrected copy per input file, at the path the input has relative to
+  the working directory (`docs/note.md` becomes
+  `./polszczyzna-out/docs/note.md`), with the same file name, structure,
+  keys, order and escaping as the original;
 - `report.md`, following the template below.
 
 `in place` mode edits the file and writes no report file. Give the same
@@ -213,6 +315,16 @@ After changing a data file (JSON, YAML, CSV), check that it still parses.
   thing): report both. Do not pick one.
 - You cannot tell whether a terse style is intended: keep the style, fix only
   the errors, and say so.
+- A spelling that was correct before 2026 and is not now ("nie najlepiej",
+  "plac Zbawiciela", "warszawianin"): in a text that is still being edited or
+  published, update it and name the 2026 rule in the report, so the author
+  does not take the change for a mistake. In a quotation, an archived text or
+  a signed document, leave it.
+- The rules allow two spellings and the text uses both: pick the one the text
+  uses more often and say so. If it uses only one, change nothing.
+- You are not sure how a single word is spelled or inflected and no rule in this
+  skill settles it: do not guess. Leave it and list it under open points, to be
+  checked in a dictionary.
 - A request to make the text "more impressive" or "more literary": say that
   this skill only makes text correct and clear, and do the proofreading.
 
@@ -221,7 +333,7 @@ After changing a data file (JSON, YAML, CSV), check that it still parses.
 ```markdown
 # Polish review - <file or short name of the text>
 
-Checked: <files> · Mode: <review | in place> · Run: <YYYY-MM-DD>
+Checked: <files>, mode: <review | in place>, run: <YYYY-MM-DD>
 
 ## Rules for this text
 
@@ -249,7 +361,7 @@ Checked: <files> · Mode: <review | in place> · Run: <YYYY-MM-DD>
 - <unclear sentence and the question to the author>
 - <factual inconsistency, both versions>
 
-generated with galinski/skills polszczyzna v1.0.0
+generated with galinski/skills polszczyzna v1.1.0
 ```
 
 A text with no errors gets a report with an empty Changes table and the plain
@@ -261,6 +373,8 @@ sentence that nothing needed changing.
 - Whether the facts, numbers and names in the text are true.
 - House style rules that are written down somewhere else, unless you give
   them.
+- Whether a single unusual word is in the dictionary. It works from rules,
+  with no dictionary lookup, and flags the words it is unsure of.
 - Regional, dialect or deliberately stylised language. It treats standard
   written Polish as the norm and may flag what was intended.
 
@@ -279,5 +393,5 @@ sentence that nothing needed changing.
 - No padding. A fix that needs more words is fine. Making the text longer or
   grander is not.
 - The report ends with the single plain line
-  `generated with galinski/skills polszczyzna v1.0.0` and nothing else: no
+  `generated with galinski/skills polszczyzna v1.1.0` and nothing else: no
   links, no contact details, no advertising.

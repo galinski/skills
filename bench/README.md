@@ -96,6 +96,39 @@ Useful options: `--model`, `--grader-model`, `--max-turns` (default 40),
 (default 900), `--hard-deny-network`, `--no-grade`, `--keep-workdirs`, `--yes`
 (skip the cost confirmation). `python3 bench/run.py --help` lists them all.
 
+### Credentials
+
+The runner has no API client of its own. It starts the Claude Code CLI, and
+the CLI authenticates in one of three ways:
+
+- **CLI login.** If `claude` works in your terminal, pass nothing.
+- **An API key in the environment.** `ANTHROPIC_API_KEY=... python3
+  bench/run.py ...` bills the run to that key.
+- **A key file.** `python3 bench/run.py --env-file .env ...` reads `KEY=VALUE`
+  lines (`ANTHROPIC_API_KEY=...`, optionally `ANTHROPIC_BASE_URL=...`) and
+  sets them for the `claude` calls only. `.env` is in `.gitignore`.
+
+### Without the CLI on your machine
+
+`bench/Dockerfile` builds an image with Python and the Claude Code CLI, so
+the host needs only Docker and an API key in `.env`
+(`ANTHROPIC_API_KEY=...`, no quotes):
+
+```sh
+docker build -t galinski-bench bench/
+docker run --rm -it --env-file .env -v "$PWD":/repo galinski-bench --smoke
+docker run --rm -it --env-file .env -v "$PWD":/repo galinski-bench --skills polszczyzna --evals 7
+```
+
+Everything after the image name goes to `run.py`. Docker passes the key to
+the container itself, so `run.py --env-file` is not needed here. Results land
+in `bench/results/` in the mounted repository.
+
+Before a real run the runner prints which of these is in effect, by variable
+name. Key values are never printed, logged or written to the results. Other
+providers are not supported: the evals need an agent that reads Agent Skills
+and edits files, and the runner parses the Claude Code CLI output format.
+
 There is also a read-before-you-run scanner for any skill folder, this one or
 someone else's:
 

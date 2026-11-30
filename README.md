@@ -27,7 +27,7 @@ written in the language of your request.
 | Office | [`evidence-finder`](skills/evidence-finder/) | Passages in a folder of documents that support or contradict one statement, with exact quotes and a timeline. |
 | Office | [`process-from-email`](skills/process-from-email/) | Turns an exported e-mail thread into the real process: steps, people, waiting times, decisions. |
 | Office | [`report-teardown`](skills/report-teardown/) | Traces a recurring report back to its sources, column by column, and finds what is typed by hand. |
-| Office | [`polszczyzna`](skills/polszczyzna/) | Proofreads Polish text: grammar, punctuation, typography, calques and developer slang. Decides the rules for the given text first, then edits. Never changes facts, code or quotes. |
+| Office | [`polszczyzna`](skills/polszczyzna/) | Proofreads Polish text: grammar, spelling (2026 rules), punctuation, typography, calques and developer slang. Decides the rules for the given text first, then edits. Never changes facts, code or quotes. |
 | Code | [`shell-call-audit`](skills/shell-call-audit/) | Every place PHP, Ruby, Node, Perl or Python calls the shell, rated safe / check / unsafe. |
 | Code | [`schema-smell-audit`](skills/schema-smell-audit/) | Reads a schema dump and lists the columns, defaults and indexes nobody can explain. |
 | Code | [`integration-map`](skills/integration-map/) | Every outside system the code talks to, how, and which copy of the data wins. |
