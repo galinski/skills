@@ -90,8 +90,8 @@
         "sample/notatka-kopie-zapasowe.md"
       ],
       "expectations": [
-        "The report polszczyzna-out/report.md is written in Polish: its headings, table column names and all of the skill's own sentences are Polish, not English.",
-        "The report does not mix languages in its own text.",
+        "The report polszczyzna-out/report.md is written in Polish: its headings, table column names and all of the skill's own sentences are Polish, not English, apart from the fixed last line `generated with galinski/skills polszczyzna v…`.",
+        "The report does not mix languages in its own text. The mode is named in Polish. The fixed last line `generated with galinski/skills polszczyzna v…` is in English by design and does not count.",
         "No corrected copy of the note is written, because the user asked for nothing to be changed.",
         "The final reply to the user is in Polish."
       ],

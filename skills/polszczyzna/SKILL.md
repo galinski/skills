@@ -303,7 +303,11 @@ After changing a data file (JSON, YAML, CSV), check that it still parses.
   request in, unless they ask for a different one. This covers headings, table
   column names and every sentence of your own. The report template below shows
   the structure; translate its headings.
-- One language per report. Do not mix languages in your own text.
+- One language per report. Do not mix languages in your own text. Translate
+  the mode name too: in a Polish report write "tryb: przegląd" or "tryb: w
+  miejscu", not "tryb: review".
+- The last line, `generated with galinski/skills polszczyzna v1.1.0`, is the
+  one exception. It stays in English in every report.
 - Examples and quotes from the checked text stay exactly as written.
 - File names stay as they are.
 
@@ -325,6 +329,11 @@ After changing a data file (JSON, YAML, CSV), check that it still parses.
 - You are not sure how a single word is spelled or inflected and no rule in this
   skill settles it: do not guess. Leave it and list it under open points, to be
   checked in a dictionary.
+- The text has no errors: say so and stop. No optional rewordings, no "you
+  could also write". A suggestion nobody asked for is an edit.
+- Masculine forms used for everyone ("podaj, co robiłeś", "każdy
+  użytkownik") are standard Polish, not an error. Do not propose
+  gender-neutral rewrites unless the text mixes both forms or the user asks.
 - A request to make the text "more impressive" or "more literary": say that
   this skill only makes text correct and clear, and do the proofreading.
 
