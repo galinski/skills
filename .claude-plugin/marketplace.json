@@ -1,0 +1,66 @@
+{
+  "name": "galinski-skills",
+  "description": "Agent skills from GALINSKI Studio for office work, code maintenance and security checks. Each skill reads your files, writes a report into one folder and needs no network.",
+  "owner": {
+    "name": "GALINSKI Studio",
+    "url": "https://github.com/galinski"
+  },
+  "plugins": [
+    {
+      "name": "galinski-office",
+      "displayName": "GALINSKI Office",
+      "description": "Five skills for office documents: proofread Polish text under the 2026 spelling rules, pull deadlines out of contracts, find passages that support or contradict a statement, map a process from an e-mail thread, and trace how a recurring report is made.",
+      "source": "./",
+      "skills": [
+        "./skills/polszczyzna",
+        "./skills/deadline-extractor",
+        "./skills/evidence-finder",
+        "./skills/process-from-email",
+        "./skills/report-teardown"
+      ],
+      "category": "productivity",
+      "tags": ["office", "documents", "polish", "proofreading", "deadlines", "reports"],
+      "keywords": ["office", "documents", "polish", "proofreading", "deadlines", "reports"],
+      "author": { "name": "GALINSKI Studio", "url": "https://github.com/galinski" },
+      "homepage": "https://github.com/galinski/skills",
+      "repository": "https://github.com/galinski/skills",
+      "license": "MIT"
+    },
+    {
+      "name": "galinski-code",
+      "displayName": "GALINSKI Code",
+      "description": "Four skills for maintaining an existing application: audit shell calls, review a database schema dump for smells, map inbound and outbound integrations, and plan a framework or runtime upgrade with a guarded CI workflow.",
+      "source": "./",
+      "skills": [
+        "./skills/shell-call-audit",
+        "./skills/schema-smell-audit",
+        "./skills/integration-map",
+        "./skills/upgrade-pipeline"
+      ],
+      "category": "development",
+      "tags": ["code-audit", "database", "integrations", "upgrades", "legacy"],
+      "keywords": ["code-audit", "database", "integrations", "upgrades", "legacy"],
+      "author": { "name": "GALINSKI Studio", "url": "https://github.com/galinski" },
+      "homepage": "https://github.com/galinski/skills",
+      "repository": "https://github.com/galinski/skills",
+      "license": "MIT"
+    },
+    {
+      "name": "galinski-security",
+      "displayName": "GALINSKI Security",
+      "description": "Two skills for security checks you can read before you run: match the PHP and Node versions you actually run against an advisory, and audit the configuration of a browser agent.",
+      "source": "./",
+      "skills": [
+        "./skills/runtime-cve-check",
+        "./skills/browser-agent-sandbox"
+      ],
+      "category": "security",
+      "tags": ["security", "cve", "runtime", "browser-agent", "sandbox"],
+      "keywords": ["security", "cve", "runtime", "browser-agent", "sandbox"],
+      "author": { "name": "GALINSKI Studio", "url": "https://github.com/galinski" },
+      "homepage": "https://github.com/galinski/skills",
+      "repository": "https://github.com/galinski/skills",
+      "license": "MIT"
+    }
+  ]
+}

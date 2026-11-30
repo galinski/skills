@@ -84,6 +84,33 @@ npx skills add galinski/skills@v1.1.0 --skill deadline-extractor -a codex -a cur
 
 Add `-g` to install for all your projects instead of the current one.
 
+### As a plugin source in Claude (desktop app, claude.ai, Claude Code)
+
+The repository is a plugin marketplace with three plugins, one per group:
+
+| Plugin | Skills |
+|---|---|
+| `galinski-office` | `polszczyzna`, `deadline-extractor`, `evidence-finder`, `process-from-email`, `report-teardown` |
+| `galinski-code` | `shell-call-audit`, `schema-smell-audit`, `integration-map`, `upgrade-pipeline` |
+| `galinski-security` | `runtime-cve-check`, `browser-agent-sandbox` |
+
+In the Claude desktop app or on claude.ai: open Customize, then Plugins, choose
+Add, then Add marketplace, and enter `galinski/skills`. Install the plugins
+you want. They are saved to your account, so the skills are available in
+ordinary conversations too.
+
+In Claude Code:
+
+```sh
+/plugin marketplace add galinski/skills
+/plugin install galinski-office@galinski-skills
+/plugin install galinski-code@galinski-skills
+/plugin install galinski-security@galinski-skills
+```
+
+A plugin installed this way stays on that machine. Skills from a plugin carry
+its name as a prefix, for example `/galinski-office:polszczyzna`.
+
 ### By hand
 
 Copy the skill folder into the folder your agent reads skills from:

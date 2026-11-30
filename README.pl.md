@@ -96,6 +96,35 @@ npx skills add galinski/skills@v1.1.0 --skill deadline-extractor -a codex -a cur
 Dodaj opcję `-g`, jeśli skill ma działać we wszystkich Twoich projektach, a nie
 tylko w bieżącym.
 
+### Jako źródło wtyczek w Claude (aplikacja na komputer, claude.ai, Claude Code)
+
+Repozytorium jest źródłem wtyczek (marketplace) z trzema wtyczkami, po jednej
+na grupę:
+
+| Wtyczka | Skille |
+|---|---|
+| `galinski-office` | `polszczyzna`, `deadline-extractor`, `evidence-finder`, `process-from-email`, `report-teardown` |
+| `galinski-code` | `shell-call-audit`, `schema-smell-audit`, `integration-map`, `upgrade-pipeline` |
+| `galinski-security` | `runtime-cve-check`, `browser-agent-sandbox` |
+
+W aplikacji Claude na komputer albo na claude.ai otwórz Customize, potem
+Plugins, wybierz Add, następnie Add marketplace i wpisz `galinski/skills`.
+Zainstaluj wtyczki, których potrzebujesz. Zapisują się na Twoim koncie, więc
+skille działają także w zwykłych rozmowach.
+
+W Claude Code:
+
+```sh
+/plugin marketplace add galinski/skills
+/plugin install galinski-office@galinski-skills
+/plugin install galinski-code@galinski-skills
+/plugin install galinski-security@galinski-skills
+```
+
+Wtyczka zainstalowana w ten sposób zostaje tylko na tym komputerze. Skille
+z wtyczki mają jej nazwę jako przedrostek, na przykład
+`/galinski-office:polszczyzna`.
+
 ### Ręcznie
 
 Skopiuj folder skilla do folderu, z którego Twój agent wczytuje skille:

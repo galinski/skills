@@ -5,6 +5,12 @@ per skill; each skill's version is in its `SKILL.md` (`metadata.version`).
 
 ## 1.2.0 - 2026-11-30
 
+Repository
+- `.claude-plugin/marketplace.json`: the repository can be added to Claude as
+  a plugin marketplace (`galinski/skills`) with three plugins,
+  `galinski-office`, `galinski-code` and `galinski-security`. Install steps in
+  both READMEs.
+
 Bench
 - `run.py --env-file <file>` loads `ANTHROPIC_API_KEY` and similar variables
   for the CLI calls, and the runner prints which credentials are in effect
