@@ -11,6 +11,7 @@
       "displayName": "GALINSKI Office",
       "description": "Five skills for office documents: proofread Polish text under the 2026 spelling rules, pull deadlines out of contracts, find passages that support or contradict a statement, map a process from an e-mail thread, and trace how a recurring report is made.",
       "source": "./",
+      "strict": false,
       "skills": [
         "./skills/polszczyzna",
         "./skills/deadline-extractor",
@@ -31,6 +32,7 @@
       "displayName": "GALINSKI Code",
       "description": "Four skills for maintaining an existing application: audit shell calls, review a database schema dump for smells, map inbound and outbound integrations, and plan a framework or runtime upgrade with a guarded CI workflow.",
       "source": "./",
+      "strict": false,
       "skills": [
         "./skills/shell-call-audit",
         "./skills/schema-smell-audit",
@@ -50,6 +52,7 @@
       "displayName": "GALINSKI Security",
       "description": "Two skills for security checks you can read before you run: match the PHP and Node versions you actually run against an advisory, and audit the configuration of a browser agent.",
       "source": "./",
+      "strict": false,
       "skills": [
         "./skills/runtime-cve-check",
         "./skills/browser-agent-sandbox"
