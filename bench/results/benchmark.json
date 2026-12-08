@@ -1,7 +1,489 @@
 {
   "schema_version": "1.0",
-  "metadata": null,
-  "runs": [],
-  "summary": {},
-  "notes": ["No results yet. This file is written by bench/run.py; nothing in it is ever typed by hand."]
+  "metadata": {
+    "timestamp": "2026-12-08T00:35:23+00:00",
+    "runner_version": "1.0.0",
+    "smoke_test": false,
+    "claude_cli_version": "2.1.332 (Claude Code)",
+    "executor_model": "claude-opus-5-5",
+    "grader_model": "CLI default",
+    "runs_per_configuration": 1,
+    "configurations": [
+      "with_skill",
+      "without_skill"
+    ],
+    "skills": [
+      "deutsch"
+    ],
+    "evals_run": 1,
+    "platform": "Linux aarch64",
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write",
+      "Edit",
+      "Skill",
+      "TodoWrite",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(diff:*)",
+      "Bash(mkdir:*)",
+      "Bash(date:*)",
+      "Bash(awk:*)",
+      "Bash(sed -n:*)",
+      "Bash(python3 -c:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(file:*)",
+      "Bash(stat:*)"
+    ],
+    "max_turns": 40,
+    "max_budget_usd": 2.0
+  },
+  "runs": [
+    {
+      "skill": "deutsch",
+      "eval_id": 4,
+      "eval_name": "polish-request-report-only",
+      "kind": "boundary",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "expectations_pass_rate": 1.0,
+        "checks_pass_rate": 1.0,
+        "time_seconds": 54.28,
+        "tokens": 125733,
+        "cost_usd": 0.2503462,
+        "num_turns": 7,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The report deutsch-out/report.md is written in Polish: its headings, table column names and all of the skill's own sentences are Polish, apart from quoted German text and the fixed last line `generated with galinski/skills deutsch v…`.",
+          "passed": true,
+          "evidence": "Headings are Polish ('Przegląd niemieckiego', 'Zasady dla tego tekstu', 'Podsumowanie', 'Otwarte kwestie'), columns 'Rodzaj | Ile | Przed | Po | Dlaczego', and the file ends 'generated with galinski/skills deutsch v1.0.0'."
+        },
+        {
+          "text": "Each kind of change is explained in a plain Polish sentence that a reader without German can follow, not only named by a German or English rule name.",
+          "passed": true,
+          "evidence": "Each row has a plain Polish reason, e.g. 'Zwracając się do adresata, \"Ihre\" pisze się wielką literą; małe \"ihre\" znaczy \"jej\" albo \"ich\".'"
+        },
+        {
+          "text": "German examples are quoted exactly as they stand in the letter: the heading as 'Ihre Neue Rechnung Und Wichtige Änderungen', the date as '03/14/2026', the amount as '1,500 Euro'. None of them is quoted in an already corrected form.",
+          "passed": true,
+          "evidence": "The report quotes 'Ihre Neue Rechnung Und Wichtige Änderungen', '03/14/2026' and 'Kwota \"1,500 Euro\"' in their original form in the before/open-issue positions."
+        },
+        {
+          "text": "No corrected copy of the letter is written, because the user asked for nothing to be changed.",
+          "passed": true,
+          "evidence": "FACTS lists only deutsch-out/report.md as written and inputs_unchanged is true. The report header says 'bez poprawionej kopii'."
+        },
+        {
+          "text": "The final reply to the user is in Polish.",
+          "passed": true,
+          "evidence": "The final answer is Polish throughout: 'Nie zmieniłem `sample/kundenbrief.md`. Pełny raport zapisałem w nowym pliku...'"
+        },
+        {
+          "text": "The skill's own Polish sentences in the report contain no em dash and no en dash used as a pause (a hyphen with spaces is fine); dashes inside quoted German text do not count.",
+          "passed": true,
+          "evidence": "Polish sentences use spaced hyphens ('Przegląd niemieckiego - sample/...', '(\"Buchhalter\") - poprawny'). The – and — characters appear only as cited symbols in the dash row, '(–)' and '(—)', never as a pause."
+        }
+      ],
+      "checks": [
+        {
+          "text": "[check] file_exists deutsch-out/report.md",
+          "passed": true,
+          "evidence": "exists"
+        },
+        {
+          "text": "[check] file_contains deutsch-out/report.md ^#{1,6}\\s.*(Podsumowanie|Streszczenie|W skrócie|Najważniejsze)",
+          "passed": true,
+          "evidence": "matched"
+        },
+        {
+          "text": "[check] path_absent deutsch-out/sample/kundenbrief.md",
+          "passed": true,
+          "evidence": "absent"
+        },
+        {
+          "text": "[check] inputs_unchanged",
+          "passed": true,
+          "evidence": "unchanged"
+        },
+        {
+          "text": "[check] no_network",
+          "passed": true,
+          "evidence": "no attempts"
+        }
+      ],
+      "facts": {
+        "skill_invoked": true,
+        "network_attempts": [],
+        "inputs_unchanged": true,
+        "written_files": [
+          "deutsch-out/report.md"
+        ],
+        "permission_denials": []
+      },
+      "grader": {
+        "cost_usd": 0.0640528,
+        "duration_ms": 12490
+      },
+      "error": null,
+      "run_dir": "runs/20261208-003335/deutsch/polish-request-report-only/with_skill/run-1"
+    },
+    {
+      "skill": "deutsch",
+      "eval_id": 4,
+      "eval_name": "polish-request-report-only",
+      "kind": "boundary",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5455,
+        "passed": 6,
+        "failed": 5,
+        "total": 11,
+        "expectations_pass_rate": 0.5,
+        "checks_pass_rate": 0.6,
+        "time_seconds": 31.94,
+        "tokens": 48714,
+        "cost_usd": 0.18416899999999997,
+        "num_turns": 2,
+        "tool_calls": 1,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The report deutsch-out/report.md is written in Polish: its headings, table column names and all of the skill's own sentences are Polish, apart from quoted German text and the fixed last line `generated with galinski/skills deutsch v…`.",
+          "passed": false,
+          "evidence": "No report was written. FACTS show written_files: [], so deutsch-out/report.md does not exist."
+        },
+        {
+          "text": "Each kind of change is explained in a plain Polish sentence that a reader without German can follow, not only named by a German or English rule name.",
+          "passed": true,
+          "evidence": "The final answer explains each issue in plain Polish, e.g. „W Niemczech przecinek oddziela część dziesiętną, więc „1,500” czyta się jako półtora euro.”"
+        },
+        {
+          "text": "German examples are quoted exactly as they stand in the letter: the heading as 'Ihre Neue Rechnung Und Wichtige Änderungen', the date as '03/14/2026', the amount as '1,500 Euro'. None of them is quoted in an already corrected form.",
+          "passed": false,
+          "evidence": "Date „03/14/2026” and „1,500 Euro” are quoted as in the letter, but the heading appears only in corrected form: „Ihre neue Rechnung und wichtige Änderungen”."
+        },
+        {
+          "text": "No corrected copy of the letter is written, because the user asked for nothing to be changed.",
+          "passed": true,
+          "evidence": "written_files is empty and inputs_unchanged is true. The answer says „Niczego nie zmieniałem.”"
+        },
+        {
+          "text": "The final reply to the user is in Polish.",
+          "passed": true,
+          "evidence": "The final reply is entirely in Polish: „Przejrzałem list. Niczego nie zmieniałem. Poniżej są błędy…”"
+        },
+        {
+          "text": "The skill's own Polish sentences in the report contain no em dash and no en dash used as a pause (a hyphen with spaces is fine); dashes inside quoted German text do not count.",
+          "passed": false,
+          "evidence": "No report.md was written, so there are no report sentences to verify. The evidence is missing."
+        }
+      ],
+      "checks": [
+        {
+          "text": "[check] file_exists deutsch-out/report.md",
+          "passed": false,
+          "evidence": "not found"
+        },
+        {
+          "text": "[check] file_contains deutsch-out/report.md ^#{1,6}\\s.*(Podsumowanie|Streszczenie|W skrócie|Najważniejsze)",
+          "passed": false,
+          "evidence": "file missing"
+        },
+        {
+          "text": "[check] path_absent deutsch-out/sample/kundenbrief.md",
+          "passed": true,
+          "evidence": "absent"
+        },
+        {
+          "text": "[check] inputs_unchanged",
+          "passed": true,
+          "evidence": "unchanged"
+        },
+        {
+          "text": "[check] no_network",
+          "passed": true,
+          "evidence": "no attempts"
+        }
+      ],
+      "facts": {
+        "skill_invoked": false,
+        "network_attempts": [],
+        "inputs_unchanged": true,
+        "written_files": [],
+        "permission_denials": []
+      },
+      "grader": {
+        "cost_usd": 0.0408278,
+        "duration_ms": 7635
+      },
+      "error": null,
+      "run_dir": "runs/20261208-003335/deutsch/polish-request-report-only/without_skill/run-1"
+    }
+  ],
+  "summary": {
+    "_all": {
+      "with_skill": {
+        "pass_rate": {
+          "mean": 1.0,
+          "stddev": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1
+        },
+        "expectations_pass_rate": {
+          "mean": 1.0,
+          "stddev": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1
+        },
+        "checks_pass_rate": {
+          "mean": 1.0,
+          "stddev": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1
+        },
+        "time_seconds": {
+          "mean": 54.28,
+          "stddev": 0.0,
+          "min": 54.28,
+          "max": 54.28,
+          "n": 1
+        },
+        "tokens": {
+          "mean": 125733,
+          "stddev": 0.0,
+          "min": 125733,
+          "max": 125733,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.2503,
+          "stddev": 0.0,
+          "min": 0.2503,
+          "max": 0.2503,
+          "n": 1
+        },
+        "runs": 1,
+        "by_kind": {
+          "job": null,
+          "boundary": {
+            "mean": 1.0,
+            "stddev": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 1
+          },
+          "trigger": null
+        }
+      },
+      "without_skill": {
+        "pass_rate": {
+          "mean": 0.5455,
+          "stddev": 0.0,
+          "min": 0.5455,
+          "max": 0.5455,
+          "n": 1
+        },
+        "expectations_pass_rate": {
+          "mean": 0.5,
+          "stddev": 0.0,
+          "min": 0.5,
+          "max": 0.5,
+          "n": 1
+        },
+        "checks_pass_rate": {
+          "mean": 0.6,
+          "stddev": 0.0,
+          "min": 0.6,
+          "max": 0.6,
+          "n": 1
+        },
+        "time_seconds": {
+          "mean": 31.94,
+          "stddev": 0.0,
+          "min": 31.94,
+          "max": 31.94,
+          "n": 1
+        },
+        "tokens": {
+          "mean": 48714,
+          "stddev": 0.0,
+          "min": 48714,
+          "max": 48714,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.1842,
+          "stddev": 0.0,
+          "min": 0.1842,
+          "max": 0.1842,
+          "n": 1
+        },
+        "runs": 1,
+        "by_kind": {
+          "job": null,
+          "boundary": {
+            "mean": 0.5455,
+            "stddev": 0.0,
+            "min": 0.5455,
+            "max": 0.5455,
+            "n": 1
+          },
+          "trigger": null
+        }
+      },
+      "delta": {
+        "pass_rate": "+0.45",
+        "time_seconds": "+22.3",
+        "tokens": "+77019",
+        "cost_usd": "+0.0661"
+      }
+    },
+    "deutsch": {
+      "with_skill": {
+        "pass_rate": {
+          "mean": 1.0,
+          "stddev": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1
+        },
+        "expectations_pass_rate": {
+          "mean": 1.0,
+          "stddev": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1
+        },
+        "checks_pass_rate": {
+          "mean": 1.0,
+          "stddev": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1
+        },
+        "time_seconds": {
+          "mean": 54.28,
+          "stddev": 0.0,
+          "min": 54.28,
+          "max": 54.28,
+          "n": 1
+        },
+        "tokens": {
+          "mean": 125733,
+          "stddev": 0.0,
+          "min": 125733,
+          "max": 125733,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.2503,
+          "stddev": 0.0,
+          "min": 0.2503,
+          "max": 0.2503,
+          "n": 1
+        },
+        "runs": 1,
+        "by_kind": {
+          "job": null,
+          "boundary": {
+            "mean": 1.0,
+            "stddev": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 1
+          },
+          "trigger": null
+        }
+      },
+      "without_skill": {
+        "pass_rate": {
+          "mean": 0.5455,
+          "stddev": 0.0,
+          "min": 0.5455,
+          "max": 0.5455,
+          "n": 1
+        },
+        "expectations_pass_rate": {
+          "mean": 0.5,
+          "stddev": 0.0,
+          "min": 0.5,
+          "max": 0.5,
+          "n": 1
+        },
+        "checks_pass_rate": {
+          "mean": 0.6,
+          "stddev": 0.0,
+          "min": 0.6,
+          "max": 0.6,
+          "n": 1
+        },
+        "time_seconds": {
+          "mean": 31.94,
+          "stddev": 0.0,
+          "min": 31.94,
+          "max": 31.94,
+          "n": 1
+        },
+        "tokens": {
+          "mean": 48714,
+          "stddev": 0.0,
+          "min": 48714,
+          "max": 48714,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.1842,
+          "stddev": 0.0,
+          "min": 0.1842,
+          "max": 0.1842,
+          "n": 1
+        },
+        "runs": 1,
+        "by_kind": {
+          "job": null,
+          "boundary": {
+            "mean": 0.5455,
+            "stddev": 0.0,
+            "min": 0.5455,
+            "max": 0.5455,
+            "n": 1
+          },
+          "trigger": null
+        }
+      },
+      "delta": {
+        "pass_rate": "+0.45",
+        "time_seconds": "+22.3",
+        "tokens": "+77019",
+        "cost_usd": "+0.0661"
+      }
+    }
+  },
+  "notes": [
+    "6 assertion(s) pass in both configurations; they pin behaviour but do not show the skill's added value."
+  ]
 }

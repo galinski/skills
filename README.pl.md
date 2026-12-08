@@ -30,6 +30,7 @@ w języku, w którym napiszesz prośbę.
 | Biuro | [`process-from-email`](skills/process-from-email/) | Na podstawie wyeksportowanego wątku e-mailowego pokazuje, jak naprawdę przebiegał proces: kroki, osoby, czas oczekiwania i decyzje. |
 | Biuro | [`report-teardown`](skills/report-teardown/) | Ustala, skąd pochodzi każda kolumna raportu przygotowywanego regularnie, i wskazuje, co jest wpisywane ręcznie. |
 | Biuro | [`polszczyzna`](skills/polszczyzna/) | Sprawdza polski tekst: gramatykę, pisownię (zasady z 2026 roku), interpunkcję, typografię, kalki z angielskiego i żargon programistów. Najpierw ustala, które zasady pasują do danego tekstu, a potem poprawia. Nigdy nie zmienia faktów, kodu ani cytatów. |
+| Biuro | [`deutsch`](skills/deutsch/) | Sprawdza niemiecki tekst, także tłumaczenie maszynowe i pliki tłumaczeń (JSON, YAML, PO): gramatykę, pisownię (zasady z 2024 roku), interpunkcję, wyrazy złożone, formę Du lub Sie, kalki z angielskiego i polskiego oraz konwencje interfejsu. Obsługuje niemiecki z Niemiec, Austrii i Szwajcarii. Każdą zmianę wyjaśnia w języku prośby, więc nie trzeba znać niemieckiego. Nigdy nie zmienia faktów, kodu, zmiennych ani cytatów. |
 | Kod | [`shell-call-audit`](skills/shell-call-audit/) | Znajduje każde miejsce, w którym kod w PHP, Ruby, Node, Perlu lub Pythonie wywołuje polecenia systemowe, i ocenia je jako bezpieczne, do sprawdzenia albo niebezpieczne. |
 | Kod | [`schema-smell-audit`](skills/schema-smell-audit/) | Czyta zrzut struktury bazy danych i wypisuje kolumny, wartości domyślne i indeksy, których nikt nie potrafi wyjaśnić. |
 | Kod | [`integration-map`](skills/integration-map/) | Pokazuje każdy zewnętrzny system, z którym łączy się aplikacja, sposób połączenia oraz to, która kopia danych jest nadrzędna. |
@@ -80,8 +81,9 @@ raport. Każdy z nich mówi o tym na początku:
   pytanie, w którym wymienia dokładnie, co zostanie wysłane.
 - Skill `upgrade-pipeline` w trybie `fix` zmienia kod aplikacji, ale tylko
   w CI, w propozycji zmian (pull request) otwartej przez bota.
-- Skill `polszczyzna` poprawia plik tekstowy w miejscu tylko wtedy, gdy o to
-  poprosisz. W pozostałych przypadkach zapisuje poprawioną kopię obok raportu.
+- Skille `polszczyzna` i `deutsch` poprawiają plik tekstowy w miejscu tylko
+  wtedy, gdy o to poprosisz. W pozostałych przypadkach zapisują poprawioną
+  kopię obok raportu.
 
 ## Instalacja
 
@@ -103,7 +105,7 @@ na grupę:
 
 | Wtyczka | Skille |
 |---|---|
-| `galinski-office` | `polszczyzna`, `deadline-extractor`, `evidence-finder`, `process-from-email`, `report-teardown` |
+| `galinski-office` | `polszczyzna`, `deutsch`, `deadline-extractor`, `evidence-finder`, `process-from-email`, `report-teardown` |
 | `galinski-code` | `shell-call-audit`, `schema-smell-audit`, `integration-map`, `upgrade-pipeline` |
 | `galinski-security` | `runtime-cve-check`, `browser-agent-sandbox` |
 

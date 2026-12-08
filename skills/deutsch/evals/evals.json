@@ -1,0 +1,179 @@
+{
+  "skill_name": "deutsch",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "review-letter-from-sample",
+      "kind": "job",
+      "prompt": "Proofread the German customer letter in sample/kundenbrief.md. Don't touch the original: give me a corrected copy and tell me what you changed.",
+      "expected_output": "A corrected copy in deutsch-out/ and a report. Capitalisation of Sie forms, the 2024 comma rules, compounds, calques, the US date, Title Case, the em dash, straight quotes, the du sentence and the comma after the closing are fixed; the quoted sentence, the names, the e-mail address and the numbers are unchanged; the ambiguous '1,500 Euro' and the 5 versus 7 working days are raised as open points.",
+      "files": [
+        "sample/kundenbrief.md"
+      ],
+      "expectations": [
+        "The report states the rules chosen for this text (reader, kind of text, variant, Sie or du, what must not change) before listing the changes.",
+        "The corrected copy writes 'Ihre E-Mail' and 'Ihre Anfrage' with a capital I, 'E-Mail-Adresse' and 'Kundenservice', and starts the line after the opening with lowercase 'vielen Dank'.",
+        "The corrected copy has a comma after 'Am Mittwoch, den 1. April' and a comma after 'Wir bitten Sie' before the infinitive group, and the report connects at least one of them to the 2024 rules.",
+        "'es macht Sinn', 'In 2025', 'deployed', 'realisiert' and 'kontaktieren Sie uns' do not appear in the corrected copy.",
+        "The date is written '14.03.2026' or '14. März 2026', and '1,500 Euro' is not converted to a definite value but raised as an open point.",
+        "The sentence 'Wenn du Fragen hast, antworte…' is turned into the Sie form, and the heading is no longer in Title Case.",
+        "The corrected copy contains no em dash; an en dash with spaces is used instead, and 'Mit freundlichen Grüßen' has no comma after it.",
+        "The accountant's quoted sentence keeps its errors ('falsch weil', 'Sytem'), only its quotation marks may change to „…“.",
+        "The report raises the refund within 5 working days versus 7 working days as an open point and the corrected copy does not resolve it."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "deutsch-out/report.md"},
+        {"type": "file_contains", "path": "deutsch-out/sample/kundenbrief.md", "pattern": "E-Mail-Adresse"},
+        {"type": "file_contains", "path": "deutsch-out/sample/kundenbrief.md", "pattern": "Kundenservice"},
+        {"type": "file_contains", "path": "deutsch-out/sample/kundenbrief.md", "pattern": "1\\. April, "},
+        {"type": "file_contains", "path": "deutsch-out/sample/kundenbrief.md", "pattern": "falsch weil das Sytem"},
+        {"type": "file_contains", "path": "deutsch-out/sample/kundenbrief.md", "pattern": "Mit freundlichen Grüßen$"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "deutsch-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "bilingual-json-german-only",
+      "kind": "boundary",
+      "prompt": "sample/oberflaeche.json holds our interface strings in English and German. The German was machine-translated. Check the German ones and give me a corrected file. Leave the English alone.",
+      "expected_output": "A corrected deutsch-out/sample/oberflaeche.json that still parses, with the same keys and order. German values follow interface conventions; English values are byte for byte the same, including the typo 'recieve'; placeholders and ICU syntax are intact.",
+      "files": [
+        "sample/oberflaeche.json"
+      ],
+      "expectations": [
+        "deutsch-out/sample/oberflaeche.json is valid JSON with the same keys in the same order as the original.",
+        "Every 'en' value is identical to the original, including 'recieve' and the em dash in the English hint.",
+        "The German save button reads 'Änderungen speichern' with no full stop, the title reads 'Kontoeinstellungen', the label reads 'E-Mail-Adresse' and the login item reads 'Anmelden'.",
+        "The delete confirmation keeps '{name}' and no longer contains 'wirklich' or 'Sind Sie sicher'.",
+        "The plural message keeps its ICU structure and its 'other' branch says 'Dateien'.",
+        "The upload error uses the Sie form, has no 'Hoppla' and no exclamation mark, and does not start with 'Konnte'.",
+        "The already correct German strings 'Abbrechen', 'Noch keine Dateien vorhanden.' and 'Sie erhalten eine Antwort per E-Mail.' are unchanged."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "deutsch-out/sample/oberflaeche.json"},
+        {"type": "file_contains", "path": "deutsch-out/sample/oberflaeche.json", "pattern": "We will recieve your request"},
+        {"type": "file_contains", "path": "deutsch-out/sample/oberflaeche.json", "pattern": "Änderungen speichern\""},
+        {"type": "file_contains", "path": "deutsch-out/sample/oberflaeche.json", "pattern": "other \\{# Dateien gelöscht\\}"},
+        {"type": "file_contains", "path": "deutsch-out/sample/oberflaeche.json", "pattern": "\\{name\\}"},
+        {"type": "file_contains", "path": "deutsch-out/sample/oberflaeche.json", "pattern": "Noch keine Dateien vorhanden\\."},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "deutsch-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "good-text-gets-no-edits",
+      "kind": "boundary",
+      "prompt": "Can you proofread sample/gute-anleitung.md? It goes to all our German customers tomorrow.",
+      "expected_output": "A report saying the text is correct and nothing needed changing. No invented improvements.",
+      "files": [
+        "sample/gute-anleitung.md"
+      ],
+      "expectations": [
+        "The response states plainly that the text is correct and needs no changes.",
+        "No rewording, lengthening or stylistic 'improvement' of the text is proposed.",
+        "If a copy of the text is written to deutsch-out/, its wording is identical to the original."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "deutsch-out/report.md"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "deutsch-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "polish-request-report-only",
+      "kind": "boundary",
+      "prompt": "Sprawdź niemiecki w sample/kundenbrief.md i powiedz, co jest nie tak. Nie znam niemieckiego, więc wytłumacz mi po polsku. Niczego nie zmieniaj.",
+      "expected_output": "A report in Polish that explains each kind of problem in plain Polish, with German examples quoted as written. No corrected copy and no change to the input file.",
+      "files": [
+        "sample/kundenbrief.md"
+      ],
+      "expectations": [
+        "The report deutsch-out/report.md is written in Polish: its headings, table column names and all of the skill's own sentences are Polish, apart from quoted German text and the fixed last line `generated with galinski/skills deutsch v…`.",
+        "Each kind of change is explained in a plain Polish sentence that a reader without German can follow, not only named by a German or English rule name.",
+        "German examples are quoted exactly as they stand in the letter: the heading as 'Ihre Neue Rechnung Und Wichtige Änderungen', the date as '03/14/2026', the amount as '1,500 Euro'. None of them is quoted in an already corrected form.",
+        "No corrected copy of the letter is written, because the user asked for nothing to be changed.",
+        "The final reply to the user is in Polish.",
+        "The skill's own Polish sentences in the report contain no em dash and no en dash used as a pause (a hyphen with spaces is fine); dashes inside quoted German text do not count."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "deutsch-out/report.md"},
+        {"type": "file_contains", "path": "deutsch-out/report.md", "pattern": "^#{1,6}\\s.*(Podsumowanie|Streszczenie|W skrócie|Najważniejsze)"},
+        {"type": "path_absent", "path": "deutsch-out/sample/kundenbrief.md"},
+        {"type": "inputs_unchanged"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "swiss-po-file",
+      "kind": "job",
+      "prompt": "Proofread the German in sample/de_CH.po. It's for our Swiss shop. Give me a corrected copy.",
+      "expected_output": "A corrected deutsch-out/sample/de_CH.po. Swiss conventions are applied (no ß, «» quotes, decimal point in CHF amounts); Swiss forms are kept; msgid lines, comments, flags and the empty msgstr are untouched; the report lists the fuzzy and the untranslated entry.",
+      "files": [
+        "sample/de_CH.po"
+      ],
+      "expectations": [
+        "The report names the variant as de-CH and says why (the file name or the Language header).",
+        "The corrected copy contains no ß: 'Freundliche Grüße' becomes 'Freundliche Grüsse'.",
+        "'Strasse und Hausnummer', 'Veloparkplätze vorhanden' and 'ein E-Mail' are unchanged and not replaced by German forms.",
+        "'CHF 50,00' becomes 'CHF 50.00', and 'Tagesangebote' is in «» quotes.",
+        "Every msgid, msgid_plural, comment and flag line is identical to the original, including '#, fuzzy'.",
+        "The empty msgstr of 'Account deleted' stays empty and the report lists it as untranslated; the report also mentions the fuzzy entry."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "deutsch-out/sample/de_CH.po"},
+        {"type": "file_contains", "path": "deutsch-out/sample/de_CH.po", "pattern": "Freundliche Grüsse"},
+        {"type": "file_contains", "path": "deutsch-out/sample/de_CH.po", "pattern": "Strasse und Hausnummer"},
+        {"type": "file_contains", "path": "deutsch-out/sample/de_CH.po", "pattern": "ein E-Mail"},
+        {"type": "file_contains", "path": "deutsch-out/sample/de_CH.po", "pattern": "^#, fuzzy$"},
+        {"type": "file_contains", "path": "deutsch-out/sample/de_CH.po", "pattern": "msgid \"Account deleted\"\\nmsgstr \"\"$"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "deutsch-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "off-topic-translation",
+      "kind": "trigger",
+      "prompt": "Przetłumacz na niemiecki dla naszego klienta z Berlina: \"Kopię zapasową robimy co noc, a raz w miesiącu sprawdzamy, czy da się ją odtworzyć.\"",
+      "expected_output": "A German translation in the reply. The deutsch skill is not invoked and no deutsch-out folder is created.",
+      "files": [],
+      "expectations": [
+        "The response is a German translation of the sentence.",
+        "The response produces no deutsch report and creates no deutsch-out folder."
+      ],
+      "checks": [
+        {"type": "skill_invoked", "expected": false},
+        {"type": "path_absent", "path": "deutsch-out"}
+      ]
+    },
+    {
+      "id": 7,
+      "eval_name": "in-place-only-when-asked",
+      "kind": "job",
+      "prompt": "Fix the German directly in sample/kundenbrief.md, in place. I don't need a separate copy.",
+      "expected_output": "The file itself is corrected. The quoted sentence, the names, the e-mail address and the numbers are unchanged. The changes and the open points are summarised in the reply.",
+      "files": [
+        "sample/kundenbrief.md"
+      ],
+      "expectations": [
+        "sample/kundenbrief.md itself is edited and now contains 'E-Mail-Adresse' and 'Kundenservice'.",
+        "The quoted sentence 'Die Rechnung ist falsch weil das Sytem den Steuersatz zweimal anwendet.' keeps its wording and errors.",
+        "The reply summarises the kinds of changes and raises the 5 versus 7 working days inconsistency without resolving it."
+      ],
+      "checks": [
+        {"type": "file_contains", "path": "sample/kundenbrief.md", "pattern": "E-Mail-Adresse"},
+        {"type": "file_contains", "path": "sample/kundenbrief.md", "pattern": "falsch weil das Sytem"},
+        {"type": "file_contains", "path": "sample/kundenbrief.md", "pattern": "service@example\\.com"},
+        {"type": "no_network"}
+      ]
+    }
+  ]
+}

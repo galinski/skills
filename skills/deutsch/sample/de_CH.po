@@ -1,0 +1,58 @@
+# Interface strings of a small online shop, Swiss German.
+msgid ""
+msgstr ""
+"Language: de_CH\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/cart.js:12
+msgid "Shopping cart"
+msgstr "Warenkorb"
+
+#: src/cart.js:20
+msgid "Proceed to checkout"
+msgstr "Weiter zur Kasse"
+
+#: src/address.js:8
+msgid "Street and number"
+msgstr "Strasse und Hausnummer"
+
+#: src/address.js:14
+msgid "Bicycle parking available"
+msgstr "Veloparkplätze vorhanden"
+
+#: src/mail.js:30
+msgid "Kind regards"
+msgstr "Freundliche Grüße"
+
+#: src/mail.js:41
+msgid "We have sent you an email."
+msgstr "Wir haben Ihnen ein E-Mail geschickt."
+
+#: src/price.js:9
+msgid "Free shipping from CHF 50.00"
+msgstr "Gratisversand ab CHF 50,00"
+
+#: src/cart.js:33
+#, c-format
+msgid "One item"
+msgid_plural "%d items"
+msgstr[0] "Ein Artikel"
+msgstr[1] "%d Artikel"
+
+#: src/deals.js:7
+msgid "Open \"Daily Deals\""
+msgstr "\"Tagesangebote\" öffnen"
+
+#: src/account.js:3
+msgid "Forgot password?"
+msgstr "Passwort vergessen ?"
+
+#: src/account.js:9
+#, fuzzy
+msgid "Delete account"
+msgstr "Konto löschen"
+
+#: src/account.js:15
+msgid "Account deleted"
+msgstr ""

@@ -28,6 +28,7 @@ written in the language of your request.
 | Office | [`process-from-email`](skills/process-from-email/) | Turns an exported e-mail thread into the real process: steps, people, waiting times, decisions. |
 | Office | [`report-teardown`](skills/report-teardown/) | Traces a recurring report back to its sources, column by column, and finds what is typed by hand. |
 | Office | [`polszczyzna`](skills/polszczyzna/) | Proofreads Polish text: grammar, spelling (2026 rules), punctuation, typography, calques and developer slang. Decides the rules for the given text first, then edits. Never changes facts, code or quotes. |
+| Office | [`deutsch`](skills/deutsch/) | Proofreads German text, including machine translations and translation files (JSON, YAML, PO): grammar, spelling (2024 rules), punctuation, compounds, Du or Sie, calques from English and Polish, interface conventions, German, Austrian and Swiss variants. Explains every change in the language of your request. Never changes facts, code, placeholders or quotes. |
 | Code | [`shell-call-audit`](skills/shell-call-audit/) | Every place PHP, Ruby, Node, Perl or Python calls the shell, rated safe / check / unsafe. |
 | Code | [`schema-smell-audit`](skills/schema-smell-audit/) | Reads a schema dump and lists the columns, defaults and indexes nobody can explain. |
 | Code | [`integration-map`](skills/integration-map/) | Every outside system the code talks to, how, and which copy of the data wins. |
@@ -69,8 +70,9 @@ says so first:
   visible prompt that lists exactly what would be sent;
 - `upgrade-pipeline` in `fix` mode edits application code, and only inside CI
   on a bot's pull request;
-- `polszczyzna` edits a text file in place only when you ask it to fix that
-  file, and otherwise writes a corrected copy next to its report.
+- `polszczyzna` and `deutsch` edit a text file in place only when you ask
+  them to fix that file, and otherwise write a corrected copy next to their
+  report.
 
 ## Install
 
@@ -90,7 +92,7 @@ The repository is a plugin marketplace with three plugins, one per group:
 
 | Plugin | Skills |
 |---|---|
-| `galinski-office` | `polszczyzna`, `deadline-extractor`, `evidence-finder`, `process-from-email`, `report-teardown` |
+| `galinski-office` | `polszczyzna`, `deutsch`, `deadline-extractor`, `evidence-finder`, `process-from-email`, `report-teardown` |
 | `galinski-code` | `shell-call-audit`, `schema-smell-audit`, `integration-map`, `upgrade-pipeline` |
 | `galinski-security` | `runtime-cve-check`, `browser-agent-sandbox` |
 

@@ -3,6 +3,34 @@
 All notable changes to this repository. Versions follow semantic versioning
 per skill; each skill's version is in its `SKILL.md` (`metadata.version`).
 
+## 1.3.0 - 2026-12-07
+
+`deutsch` 1.0.0 (office), new
+- Proofreads German text so it reads as written by a German speaker:
+  grammar, spelling under the Amtliches Regelwerk in force since 1 July
+  2024, punctuation, typography, compounds and hyphens, Du or Sie decided for
+  each text, calques from English and false friends from Polish, developer
+  slang. The 2024 changes are in a table: required comma before infinitive
+  groups and after inserted dates, capital after a colon, English loanwords,
+  removed spellings.
+- Covers German, Austrian and Swiss standard German. Swiss files get no ß,
+  «» quotes and Swiss number formats; Austrian and Swiss words are kept.
+- Works on translation files (JSON, YAML, PO): only German values change;
+  keys, placeholders, ICU plurals, PO msgids, flags and empty entries stay.
+- Interface conventions: infinitive buttons, error messages, confirmations,
+  standard terms, plural forms, length.
+- The report explains every change in the language of the request, for a
+  reader who does not know German, and lists what a German speaker should
+  still check.
+- Rule files under `references/`: spelling, punctuation, numbers, dates and
+  letters, interface strings, calques, Austrian and Swiss variants.
+- Added to the `galinski-office` plugin.
+
+`polszczyzna` 1.1.1
+- "Change nothing" means no corrected copy, but the report is still written
+  to `polszczyzna-out/report.md`. An agent had read the request as "write no
+  files" and left the report in the chat only.
+
 ## 1.2.0 - 2026-11-30
 
 Repository

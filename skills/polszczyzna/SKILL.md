@@ -19,7 +19,7 @@ compatibility: >-
   only. No network access needed or used.
 allowed-tools: Read, Glob, Grep
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   group: office
   author: GALINSKI Studio
   sample: composite
@@ -61,8 +61,11 @@ be. A text that is already good gets no edits.
 - **`in place`**. Edit the file itself. Only in two cases: the user explicitly
   asks to fix the text in the file ("popraw w pliku", "fix it in place"), or
   the text is one you wrote or changed yourself in this session.
-- If the user says "change nothing" or only asks what is wrong, write the
-  report alone, with no corrected copy.
+- If the user says "change nothing" ("niczego nie zmieniaj") or only asks
+  what is wrong, write no corrected copy, but still write
+  `./polszczyzna-out/report.md`. "Change nothing" protects the checked text,
+  not the report: the report is a new file and changes nothing. Give its
+  content, shortened, in your reply as well.
 
 ## Procedure
 
@@ -306,7 +309,7 @@ After changing a data file (JSON, YAML, CSV), check that it still parses.
 - One language per report. Do not mix languages in your own text. Translate
   the mode name too: in a Polish report write "tryb: przegląd" or "tryb: w
   miejscu", not "tryb: review".
-- The last line, `generated with galinski/skills polszczyzna v1.1.0`, is the
+- The last line, `generated with galinski/skills polszczyzna v1.1.1`, is the
   one exception. It stays in English in every report.
 - Examples and quotes from the checked text stay exactly as written.
 - File names stay as they are.
@@ -370,7 +373,7 @@ Checked: <files>, mode: <review | in place>, run: <YYYY-MM-DD>
 - <unclear sentence and the question to the author>
 - <factual inconsistency, both versions>
 
-generated with galinski/skills polszczyzna v1.1.0
+generated with galinski/skills polszczyzna v1.1.1
 ```
 
 A text with no errors gets a report with an empty Changes table and the plain
@@ -402,5 +405,5 @@ sentence that nothing needed changing.
 - No padding. A fix that needs more words is fine. Making the text longer or
   grander is not.
 - The report ends with the single plain line
-  `generated with galinski/skills polszczyzna v1.1.0` and nothing else: no
+  `generated with galinski/skills polszczyzna v1.1.1` and nothing else: no
   links, no contact details, no advertising.

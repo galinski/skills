@@ -9,19 +9,20 @@
     {
       "name": "galinski-office",
       "displayName": "GALINSKI Office",
-      "description": "Five skills for office documents: proofread Polish text under the 2026 spelling rules, pull deadlines out of contracts, find passages that support or contradict a statement, map a process from an e-mail thread, and trace how a recurring report is made.",
+      "description": "Six skills for office documents: proofread Polish text under the 2026 spelling rules, proofread German text and translation files under the 2024 spelling rules, pull deadlines out of contracts, find passages that support or contradict a statement, map a process from an e-mail thread, and trace how a recurring report is made.",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/polszczyzna",
+        "./skills/deutsch",
         "./skills/deadline-extractor",
         "./skills/evidence-finder",
         "./skills/process-from-email",
         "./skills/report-teardown"
       ],
       "category": "productivity",
-      "tags": ["office", "documents", "polish", "proofreading", "deadlines", "reports"],
-      "keywords": ["office", "documents", "polish", "proofreading", "deadlines", "reports"],
+      "tags": ["office", "documents", "polish", "german", "proofreading", "deadlines", "reports"],
+      "keywords": ["office", "documents", "polish", "german", "proofreading", "deadlines", "reports"],
       "author": { "name": "GALINSKI Studio", "url": "https://github.com/galinski" },
       "homepage": "https://github.com/galinski/skills",
       "repository": "https://github.com/galinski/skills",

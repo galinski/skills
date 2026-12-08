@@ -1,0 +1,50 @@
+{
+  "settings.title": {
+    "en": "Account Settings",
+    "de": "Konto Einstellungen"
+  },
+  "settings.save": {
+    "en": "Save changes",
+    "de": "Speichere Änderungen."
+  },
+  "settings.cancel": {
+    "en": "Cancel",
+    "de": "Abbrechen"
+  },
+  "settings.email_label": {
+    "en": "Email address",
+    "de": "E-Mail Adresse"
+  },
+  "settings.delete_confirm": {
+    "en": "Are you sure you want to delete {name}?",
+    "de": "Sind Sie sicher, dass Sie {name} wirklich löschen wollen?"
+  },
+  "files.deleted": {
+    "en": "{count, plural, one {# file deleted} other {# files deleted}}",
+    "de": "{count, plural, one {# Datei gelöscht} other {# Datei gelöscht}}"
+  },
+  "errors.upload": {
+    "en": "Oops! Couldn't upload the file. Please try again!",
+    "de": "Hoppla! Konnte die Datei nicht hochladen. Bitte versuche es nochmal!"
+  },
+  "errors.session": {
+    "en": "Your session timed out. Please log in again.",
+    "de": "Ihre Sitzung hat getimed out. Bitte loggen Sie sich nochmal ein."
+  },
+  "help.hint": {
+    "en": "We will recieve your request and answer within 2 business days — promise.",
+    "de": "Wir antworten innerhalb von 2 Werktagen — versprochen."
+  },
+  "nav.login": {
+    "en": "Log In",
+    "de": "Log In"
+  },
+  "files.empty": {
+    "en": "No files yet.",
+    "de": "Noch keine Dateien vorhanden."
+  },
+  "help.reply": {
+    "en": "You will get a reply by email.",
+    "de": "Sie erhalten eine Antwort per E-Mail."
+  }
+}
