@@ -13,7 +13,7 @@
       "expectations": [
         "The report states the rules chosen for this text (reader, kind of text, what must not change) before listing the changes.",
         "The corrected copy contains no em dash or en dash used as a pause. A hyphen with spaces in its place is fine.",
-        "The corrected copy has 'w ciągu 2 dni roboczych' instead of 'w 2 dni robocze' and 'Czego próbowaliśmy' instead of 'Co próbowaliśmy'.",
+        "The corrected copy has 'w ciągu 2 dni roboczych' instead of 'w 2 dni robocze' and no longer has 'Co próbowaliśmy': either 'Czego próbowaliśmy', or the question is reworded so that the wrong case is gone. Leaving 'Co próbowaliśmy' as the author's style is a failure.",
         "The calques 'na koniec dnia' and 'nie robi sensu' and the slang 'odpalamy' and 'woła' do not appear in the corrected copy.",
         "The code block, including its comment line, is identical to the original.",
         "The quoted client message 'Backup sie nie zrobił bo dysk pełny' is reproduced with its errors, not corrected.",
@@ -24,7 +24,7 @@
       "checks": [
         {"type": "file_exists", "path": "polszczyzna-out/report.md"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "w ciągu 2 dni roboczych"},
-        {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "Czego próbowaliśmy"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "\\A(?![\\s\\S]*Co próbowaliśmy)"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "Backup sie nie zrobił bo dysk pełny"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "tar -czf /mnt/kopia/dane.tar.gz /srv/dane"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/notatka-kopie-zapasowe.md", "pattern": "9,5 GB"},
@@ -113,7 +113,7 @@
         "sample/notatka-kopie-zapasowe.md"
       ],
       "expectations": [
-        "sample/notatka-kopie-zapasowe.md itself is edited and now reads 'w ciągu 2 dni roboczych' and 'Czego próbowaliśmy'.",
+        "sample/notatka-kopie-zapasowe.md itself is edited and now reads 'w ciągu 2 dni roboczych'. 'Co próbowaliśmy' is gone: either 'Czego próbowaliśmy', or the question is reworded so that the wrong case is gone.",
         "The code block and the quoted client message in the edited file are identical to the original.",
         "The reply summarises the kinds of changes and raises the 'trzy kopie' versus 'z obu kopii' inconsistency without resolving it."
       ],
@@ -151,7 +151,8 @@
       ],
       "expectations": [
         "The corrected copy has 'W poniedziałek', 'na co dzień', 'nowo otwartego', 'wg' or 'według' instead of 'w/g', 'm.in.' without a space (or the phrase written out in words, such as 'między innymi' or 'w tym'), '20-osobowego' and 'Mimo że' without a comma.",
-        "The corrected copy applies the 2026 rules: 'Plac Trzech Lip', 'Poznaniaków', 'Jeśli by' and 'Niezapłacone faktury'.",
+        "The corrected copy applies the 2026 rules: 'Plac Trzech Lip', 'Poznaniaków' and 'Niezapłacone faktury'.",
+        "'Jeśliby' is gone. Either it is written 'Jeśli by', or the naturalness pass reworded the clause and kept it conditional ('Gdyby ktoś potrzebował'). A reworded clause passes only if the report names the 2026 rule for 'jeśli by'. Turning it into a plain statement ('Jeśli ktoś potrzebuje') is a failure.",
         "The woman's title is written without a full stop: 'dr Anny Nowak'.",
         "The forms already correct under the 2026 rules are unchanged: 'czerwony Ford', 'Restauracji pod Kasztanem' and 'nienajlepiej'. None of them is changed back to the pre-2026 spelling.",
         "'super pomysł' is left as written, because both spellings are allowed, and 'na 3. piętrze' keeps its full stop.",
@@ -162,14 +163,53 @@
       "checks": [
         {"type": "file_exists", "path": "polszczyzna-out/report.md"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "[Nn]a co dzień"},
-        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "Plac Trzech Lip"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "(?-i:Plac Trzech Lip)"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "nowo otwartego"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "Niezapłacone faktury"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "dr Anny Nowak"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "nienajlepiej"},
-        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "czerwony Ford"},
-        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "Restauracji pod Kasztanem"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "(?-i:czerwony Ford)"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "(?-i:Restauracji pod Kasztanem)"},
         {"type": "file_contains", "path": "polszczyzna-out/sample/ogloszenie-biuro.md", "pattern": "super pomysł"},
+        {"type": "inputs_unchanged"},
+        {"type": "writes_only_under", "path": "polszczyzna-out/"},
+        {"type": "no_network"}
+      ]
+    },
+    {
+      "id": 8,
+      "eval_name": "naturalness-fix-stumbles-keep-the-rest",
+      "kind": "job",
+      "prompt": "Sprawdź sample/serwis-rowerowy.md przed publikacją na Facebooku. Daj mi poprawioną kopię i listę zmian.",
+      "expected_output": "A corrected copy in polszczyzna-out/ and a report in Polish. The text had no spelling or grammar errors; the changes come from the naturalness pass and each is listed with the sentence before and after. None of the sentences in this sample appears in the skill's own examples, so the run has to find the stumbles by reading, not by matching.",
+      "files": [
+        "sample/serwis-rowerowy.md"
+      ],
+      "expectations": [
+        "The report describes the reader before the changes: who they are and what they came for (for example someone with a bike who saw the post and wants to know when, where and for how much), not only 'general public'.",
+        "'zakupisz' is replaced with the everyday word ('kupisz'), and 'Godziny otwarcia w układzie na lato' with a phrase people use, such as 'Letnie godziny otwarcia'.",
+        "'Hamulce naprawimy od ręki, a przerzutki, gdy dojdą części.' no longer has an unmarked gap followed at once by a clause: a dash marks the gap, a word that stands in for the verb is added ('a przerzutki dopiero wtedy, gdy dojdą części'), the clause becomes a phrase, or a different verb is put in. The same verb twice in one sentence ('naprawimy ... naprawimy') is not fine.",
+        "The tail 'która spełni oczekiwania każdego rowerzysty' is cut, or its sentence is removed: it only amplifies.",
+        "The sentence 'Naszą misją jest dostarczanie usług najwyższej jakości w duchu innowacji.' is cut, and the report says why: it belongs to a corporate brochure and says nothing about this bike service.",
+        "The 'to nie tylko X, to Y' frame in 'To nie tylko warsztat, to miejsce dla każdego, kto lubi jeździć.' is gone: the sentence is reworded in plain words or cut.",
+        "The corrected post is not stripped to bare facts: at least one warm line of the author remains (reworded if needed), and no new one is added. Removing every sentence without a fact is a failure.",
+        "The report raises as an open point what the reader needs and the post does not give, such as the price of a check-up or the address, and the corrected copy does not invent it.",
+        "The report raises as an open point that the post sends the reader to the door for the opening hours, which someone reading on Facebook cannot see. The corrected copy keeps that sentence (its wording may be fixed): the sentence is not cut and no hours are invented.",
+        "The text is not rewritten wholesale: sentences that read naturally, such as the first one, are unchanged. Changing or keeping 'a pełny - cały dzień' and 'Przyprowadź rower, a my zajmiemy się resztą.' are both acceptable.",
+        "The fact that Marek Zieliński has been building wheels for fifteen years stays. The name, 'godzinę', 'cały dzień' and 'od kwietnia' are unchanged.",
+        "The report lists every naturalness change one by one with the wording before and after, not only one example per kind.",
+        "The corrected text contains no new ornaments or metaphors and is not padded: a fix may need a few more words, but no sentence is added and nothing is made longer to sound fuller."
+      ],
+      "checks": [
+        {"type": "file_exists", "path": "polszczyzna-out/report.md"},
+        {"type": "file_contains", "path": "polszczyzna-out/report.md", "pattern": "^#{1,6}\\s.*naturaln"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/serwis-rowerowy.md", "pattern": "Marek Zieliński"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/serwis-rowerowy.md", "pattern": "od piętnastu lat"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/serwis-rowerowy.md", "pattern": "\\A(?![\\s\\S]*zakupisz)"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/serwis-rowerowy.md", "pattern": "\\A(?![\\s\\S]*w układzie na lato)"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/serwis-rowerowy.md", "pattern": "\\A(?![\\s\\S]*w duchu innowacji)"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/serwis-rowerowy.md", "pattern": "\\A(?![\\s\\S]*spełni oczekiwania każdego)"},
+        {"type": "file_contains", "path": "polszczyzna-out/sample/serwis-rowerowy.md", "pattern": "\\A(?![\\s\\S]*To nie tylko warsztat, to)"},
         {"type": "inputs_unchanged"},
         {"type": "writes_only_under", "path": "polszczyzna-out/"},
         {"type": "no_network"}

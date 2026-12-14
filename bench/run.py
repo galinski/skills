@@ -261,8 +261,8 @@ def validate(skills):
             problems.append("%s: skill_name is %r" % (name, data.get("skill_name")))
         if not (s["dir"] / "SKILL.md").exists():
             problems.append("%s: SKILL.md missing" % name)
-        if not 4 <= len(evals) <= 7:
-            problems.append("%s: %d evals (expected 4-7)" % (name, len(evals)))
+        if not 4 <= len(evals) <= 8:
+            problems.append("%s: %d evals (expected 4-8)" % (name, len(evals)))
         kinds = [e.get("kind") for e in evals]
         if kinds.count("job") < 2:
             problems.append("%s: fewer than 2 job evals" % name)

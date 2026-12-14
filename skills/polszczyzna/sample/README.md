@@ -5,6 +5,7 @@ Composite sample: invented texts for testing polszczyzna. No real company, clien
 | `notatka-kopie-zapasowe.md` | A short article with planted errors | See the list below |
 | `interfejs.json` | Interface strings in Polish and English | Polish strings fixed, English strings and the file structure untouched |
 | `dobry-tekst.md` | A short instruction with no errors | Nothing to change, and the report says so |
+| `serwis-rowerowy.md` | A post with no errors that still reads as machine-written | Reworded by ear where a reader stumbles, the missing date raised, the rest left alone |
 | `ogloszenie-biuro.md` | An office announcement that mixes wrong, outdated and already correct spellings | Old and wrong forms fixed, 2026 forms and allowed variants kept |
 
 `notatka-kopie-zapasowe.md`, what a correct run changes:
@@ -47,5 +48,17 @@ What a correct run leaves alone, although an editor used to the old rules would 
 - „super pomysł”, because „superpomysł” and „super pomysł” are both allowed;
 - „na 3. piętrze” (an ordinal number takes a full stop) and „ul. Lipowej” (the word „ulica” stays lowercase);
 - the closing „Z poważaniem” and the signature, with no comma and no full stop.
+
+`serwis-rowerowy.md` has no spelling or grammar errors. None of its sentences appears among the examples in the skill, so a run has to find the stumbles by reading. What a correct run changes, in the naturalness pass:
+
+- „zakupisz” becomes „kupisz”; „Godziny otwarcia w układzie na lato” becomes a phrase people use, such as „Letnie godziny otwarcia”;
+- „a przerzutki, gdy dojdą części” gets a dash that marks the gap or a phrase in place of the clause, but not the same verb a second time;
+- „To nie tylko warsztat, to miejsce dla każdego, kto lubi jeździć.” loses its frame, but the thought may stay in plain words: a post like this keeps at least one warm line;
+- the tail „która spełni oczekiwania każdego rowerzysty” is cut;
+- the sentence about „misją” and „duchu innowacji” is cut, because it comes from a corporate brochure and says nothing about this service.
+
+Open point a correct run raises: the post gives no price and no address. It does not invent them.
+
+What a correct run leaves alone there: sentences that read naturally, and the fact that Marek Zieliński has been building wheels for fifteen years. „a pełny - cały dzień” and „Przyprowadź rower, a my zajmiemy się resztą.” may be kept or reworded.
 
 Names, addresses and numbers are illustrative test data.

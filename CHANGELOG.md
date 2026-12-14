@@ -3,6 +3,55 @@
 All notable changes to this repository. Versions follow semantic versioning
 per skill; each skill's version is in its `SKILL.md` (`metadata.version`).
 
+## 1.4.0 - 2026-12-13
+
+`polszczyzna` 1.2.0
+- New fourth pass, naturalness: finds wording that is correct but that no
+  person would write (a rare word where everyone uses the common one, a
+  squeezed phrase, an unmarked ellipsis, a vague big word, a tail that only
+  amplifies). It works by ear, not by pattern: a reader who did not write the
+  text marks where they stumble, says the same thing as they would in person,
+  and compares. `references/naturalness.md` holds the method, what to let
+  through (stock phrases, a short ellipsis with a dash) and the limits.
+- Plain is not bare: a text that invites or sells keeps one or two warm
+  lines of the author. Only the pile-up and sentences borrowed from another
+  kind of text are cut.
+- Every naturalness change is listed in the report one by one, so the author
+  can reject it.
+- A text made of separate parts (page sections, cards, groups of interface
+  strings) goes through the naturalness pass one part at a time, each with a
+  fresh reader, and then once as a whole.
+- Official and legal texts get the same treatment; only provisions quoted
+  word for word stay.
+- Words that address the reader ("Ty", "Ci", "Twój", "Wasz") take a capital
+  in letters and e-mails. In other texts the skill follows the text or the
+  house style file.
+- The reader judges the text: `references/readers.md` says how to build the
+  reader (who they are, what they came for, how they read, what puts them
+  off) and how far the register may move for each kind of reader. One step
+  from ordinary Polish, never all the way into officialese or slang.
+- Optional house style file (`polszczyzna-style.md` or one the user names)
+  for the user's own decisions and earlier corrections.
+- The reader is built only from the text and from what the user said. No
+  invented age, name, town or number.
+- A text with no file (pasted, or drafted because the user ordered it) gets
+  no files: the finished text goes in the reply, with a short report after
+  it. A text the user ordered is in scope even when it is handed over in the
+  chat.
+- Comma before "i": a comma that closes a clause or an insertion stays. A
+  semicolon stays between list items and between clauses set side by side.
+- Geographic names: the lowercase rule ("cieśnina Bosfor") covers only a
+  name in the nominative that can stand alone. "Cieśnina Magellana", "Morze
+  Bałtyckie" keep the capital.
+- Naturalness comes before the literal fix: where a form corrected under the
+  2026 rules still reads stiffly, pass 4 may reword it. The report names the
+  rule, and the reworded clause keeps its mood.
+- New sample `serwis-rowerowy.md` and eval 8. Its sentences are kept out of
+  the skill's own examples, so the eval cannot be passed by matching.
+
+Bench
+- `run.py --validate` accepts 4 to 8 evals per skill.
+
 ## 1.3.0 - 2026-12-07
 
 `deutsch` 1.0.0 (office), new
